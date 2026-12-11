@@ -1,0 +1,395 @@
+# Розмічений датасет для детектора мови. Мітки перевірено власником 2026-12-11.
+#
+# label — правильна відповідь за правилами власника:
+#   RU      — бот має відреагувати (російська; у фразі українських слів < 85 %);
+#   UK      — українська, бот мовчить;
+#   UNKNOWN — не визначити (спільні слова, emoji, посилання), бот мовчить.
+# Для метрик важливо лише «RU / не RU».
+#
+# tag hard_ru — російська, у якій немає жодного маркованого слова (лише спільні для обох мов).
+# Без статистичного оцінювача (lingua) детектор таких не ловить; тест якості це враховує.
+reviewed: true  # перевірено власником 2026-12-11
+items:
+  # --- uk_plain ---
+  - {text: "Привіт, як справи?", label: UK, tag: uk_plain}
+  - {text: "Сьогодні йде дощ, тому я вдома.", label: UK, tag: uk_plain}
+  - {text: "Хто піде ввечері на каву?", label: UK, tag: uk_plain}
+  - {text: "Я вже купив квитки на потяг.", label: UK, tag: uk_plain}
+  - {text: "Не знаю, що робити з цим кодом.", label: UK, tag: uk_plain}
+  - {text: "Завтра буде світло з восьмої до дванадцятої.", label: UK, tag: uk_plain}
+  - {text: "Дякую, що допоміг!", label: UK, tag: uk_plain}
+  - {text: "А де ви зараз?", label: UK, tag: uk_plain}
+  - {text: "Мені здається, це погана ідея.", label: UK, tag: uk_plain}
+  - {text: "Скинь, будь ласка, посилання на документ.", label: UK, tag: uk_plain}
+  - {text: "Ми чекаємо на тебе біля входу.", label: UK, tag: uk_plain}
+  - {text: "Коли буде наступна зустріч?", label: UK, tag: uk_plain}
+  - {text: "Він сказав, що прийде пізніше.", label: UK, tag: uk_plain}
+  - {text: "Треба купити хліб і молоко.", label: UK, tag: uk_plain}
+  - {text: "Ну шо, йдемо чи ні?", label: UK, tag: uk_plain}
+  - {text: "Я трохи запізнюся, вибачте.", label: UK, tag: uk_plain}
+  - {text: "Нарешті вихідні!", label: UK, tag: uk_plain}
+  - {text: "Тривога знову, всі в укриття.", label: UK, tag: uk_plain}
+  - {text: "Хто знає хорошого стоматолога?", label: UK, tag: uk_plain}
+  - {text: "Ця пісня просто топ.", label: UK, tag: uk_plain}
+  - {text: "Котик спить на моїй клавіатурі.", label: UK, tag: uk_plain}
+  - {text: "Учора дивився новий серіал, раджу.", label: UK, tag: uk_plain}
+  - {text: "Скільки коштує доставка?", label: UK, tag: uk_plain}
+  - {text: "Давайте зберемося в суботу.", label: UK, tag: uk_plain}
+  - {text: "Я вже на місці, де ви?", label: UK, tag: uk_plain}
+  - {text: "Перепрошую, я не зрозумів питання.", label: UK, tag: uk_plain}
+  - {text: "Він учиться в університеті.", label: UK, tag: uk_plain}
+  - {text: "Моя шия болить після спортзалу.", label: UK, tag: uk_plain}
+  - {text: "Я відкрию вікно, бо душно.", label: UK, tag: uk_plain}
+  - {text: "Зграя птахів летить на південь.", label: UK, tag: uk_plain}
+  - {text: "Хороший день для прогулянки.", label: UK, tag: uk_plain}
+  - {text: "Вона сказала, що знала про це.", label: UK, tag: uk_plain}
+  - {text: "Будем на зв'язку.", label: UK, tag: uk_plain}
+  - {text: "Можем зустрітися о шостій.", label: UK, tag: uk_plain}
+  - {text: "Він любить футбол і каву.", label: UK, tag: uk_plain}
+  - {text: "Хтось купить мені морозиво?", label: UK, tag: uk_plain}
+  - {text: "Ми з друзями поїдемо в Карпати.", label: UK, tag: uk_plain}
+  - {text: "Кожен день одне й те саме.", label: UK, tag: uk_plain}
+  - {text: "Тут так гарно ввечері.", label: UK, tag: uk_plain}
+  - {text: "Я помию посуд пізніше.", label: UK, tag: uk_plain}
+  - {text: "Слухайте, хто з вами поїде на дачу в неділю?", label: UK, tag: uk_plain}
+  - {text: "Не забудьте взяти павербанки, світла не буде.", label: UK, tag: uk_plain}
+  - {text: "Мама передає всім привіт.", label: UK, tag: uk_plain}
+  - {text: "Шукаю роботу, може хтось знає вакансії?", label: UK, tag: uk_plain}
+  - {text: "Це найкращий борщ, який я їв.", label: UK, tag: uk_plain}
+
+  # --- ru_plain ---
+  - {text: "Привет, как дела?", label: RU, tag: ru_plain}
+  - {text: "Что вы тут делаете?", label: RU, tag: ru_plain}
+  - {text: "Я сейчас приеду.", label: RU, tag: ru_plain}
+  - {text: "Где ты был вчера?", label: RU, tag: ru_plain}
+  - {text: "Это очень интересно.", label: RU, tag: ru_plain}
+  - {text: "Кто-нибудь знает, когда будет свет?", label: RU, tag: ru_plain}
+  - {text: "Спасибо большое!", label: RU, tag: ru_plain}
+  - {text: "Я не понимаю, о чем ты говоришь.", label: RU, tag: ru_plain}
+  - {text: "Почему так дорого?", label: RU, tag: ru_plain}
+  - {text: "Хорошо, договорились.", label: RU, tag: ru_plain}
+  - {text: "Надо купить хлеб.", label: RU, tag: ru_plain}
+  - {text: "Мне кажется, это плохая идея.", label: RU, tag: ru_plain}
+  - {text: "Скинь ссылку, пожалуйста.", label: RU, tag: ru_plain}
+  - {text: "Мы ждем тебя у входа.", label: RU, tag: ru_plain}
+  - {text: "Когда следующая встреча?", label: RU, tag: ru_plain}
+  - {text: "Он сказал, что придет позже.", label: RU, tag: ru_plain}
+  - {text: "Ну что, идем или нет?", label: RU, tag: ru_plain}
+  - {text: "Я немного опоздаю, извините.", label: RU, tag: ru_plain}
+  - {text: "Наконец-то выходные!", label: RU, tag: ru_plain}
+  - {text: "Опять тревога, все в укрытие.", label: RU, tag: ru_plain}
+  - {text: "Кто знает хорошего стоматолога?", label: RU, tag: ru_plain}
+  - {text: "Эта песня просто огонь.", label: RU, tag: ru_plain}
+  - {text: "Вчера смотрел новый сериал, советую.", label: RU, tag: ru_plain}
+  - {text: "Сколько стоит доставка?", label: RU, tag: ru_plain}
+  - {text: "Я уже на месте, где вы?", label: RU, tag: ru_plain}
+  - {text: "Извините, я не понял вопрос.", label: RU, tag: ru_plain}
+  - {text: "Он учится в университете.", label: RU, tag: ru_plain}
+  - {text: "У меня болит шея.", label: RU, tag: ru_plain}
+  - {text: "Мне все равно.", label: RU, tag: ru_plain}
+  - {text: "Ладно, пока.", label: RU, tag: ru_plain}
+  - {text: "Это вообще нормально?", label: RU, tag: ru_plain}
+  - {text: "Сегодня холодно.", label: RU, tag: ru_plain}
+  - {text: "Я тебя люблю.", label: RU, tag: ru_plain}
+  - {text: "Что-то пошло не так.", label: RU, tag: ru_plain}
+  - {text: "Ты где?", label: RU, tag: ru_plain}
+  - {text: "Пойдем гулять.", label: RU, tag: ru_plain}
+  - {text: "Как ты?", label: RU, tag: ru_plain}
+  - {text: "Мы с друзьями поедем в горы.", label: RU, tag: ru_plain}
+  - {text: "Слушай, а где тут нормальный кофе?", label: RU, tag: ru_plain}
+  - {text: "Не забудьте взять павербанки, света не будет.", label: RU, tag: ru_plain}
+  - {text: "Мама передает всем привет.", label: RU, tag: ru_plain}
+  - {text: "Ищу работу, может кто-то знает вакансии?", label: RU, tag: ru_plain}
+  - {text: "Это лучший борщ, который я ел.", label: RU, tag: ru_plain}
+
+  # --- short ---
+  - {text: "Так", label: UK, tag: short}
+  - {text: "Ні", label: UK, tag: short}
+  - {text: "Дякую", label: UK, tag: short}
+  - {text: "Привіт", label: UK, tag: short}
+  - {text: "Добре", label: UK, tag: short}
+  - {text: "Шо?", label: UK, tag: short}
+  - {text: "Ага", label: UK, tag: short}
+  - {text: "Ок", label: UK, tag: short}
+  - {text: "Зрозумів", label: UK, tag: short}
+  - {text: "Чекаю", label: UK, tag: short}
+  - {text: "Бувай", label: UK, tag: short}
+  - {text: "Гаразд", label: UK, tag: short}
+  - {text: "Норм", label: UK, tag: short}
+  - {text: "Ясно", label: UK, tag: short}
+  - {text: "Звісно", label: UK, tag: short}
+  - {text: "Хто?", label: UK, tag: short}
+  - {text: "Де?", label: UK, tag: short}
+  - {text: "Чому?", label: UK, tag: short}
+  - {text: "Сумно", label: UK, tag: short}
+  - {text: "Нет", label: RU, tag: short}
+  - {text: "Спасибо", label: RU, tag: short}
+  - {text: "Привет", label: RU, tag: short}
+  - {text: "Хорошо", label: RU, tag: short}
+  - {text: "Что?", label: RU, tag: short}
+  - {text: "Почему?", label: RU, tag: short}
+  - {text: "Пока", label: RU, tag: short}
+  - {text: "Сейчас", label: RU, tag: short}
+  - {text: "Понятно", label: RU, tag: short}
+  - {text: "Конечно", label: RU, tag: short}
+  - {text: "Где?", label: RU, tag: short}
+  - {text: "Кто?", label: RU, tag: short}
+  - {text: "Блин", label: RU, tag: short}
+  - {text: "Щас", label: RU, tag: short}
+  - {text: "Чё", label: RU, tag: short}
+  - {text: "Как дела", label: RU, tag: short}
+  - {text: "Я тоже", label: RU, tag: short}
+  - {text: "Да", label: RU, tag: hard_ru, note: "у боті «да» ловить правило-регулярка joke.da"}
+  - {text: "Ну да", label: RU, tag: hard_ru}
+  - {text: "Ладно", label: UK, tag: short, note: "власник: «ладно» окремо — не реагувати"}
+
+  # --- surzhyk ---
+  - {text: "Короче, я щас приїду.", label: RU, tag: surzhyk}
+  - {text: "Шо ти там робиш?", label: UK, tag: surzhyk}
+  - {text: "Та ладно, не переживай.", label: UK, tag: surzhyk}
+  - {text: "Я вообще не в курсі.", label: RU, tag: surzhyk}
+  - {text: "Ну це капец якийсь.", label: RU, tag: surzhyk}
+  - {text: "Він конєчно молодець.", label: RU, tag: surzhyk, note: "русизм українськими літерами — детектор такого не бачить"}
+  - {text: "Слухай, а де тут нормальна кава?", label: UK, tag: surzhyk}
+  - {text: "Ой, всьо, я пішла.", label: UK, tag: surzhyk}
+  - {text: "Та шо ти кажеш", label: UK, tag: surzhyk}
+  - {text: "Я тобі щас покажу", label: RU, tag: surzhyk}
+  - {text: "Блін, знову світло вимкнули", label: UK, tag: surzhyk}
+  - {text: "Ваще не розумію", label: RU, tag: surzhyk}
+  - {text: "Спасибі, дуже допоміг", label: UK, tag: surzhyk}
+  - {text: "Тіпа нормально все", label: UK, tag: surzhyk}
+  - {text: "Получається, що ми запізнились", label: UK, tag: surzhyk, note: "русизм українськими літерами; рахуємо як українське"}
+  - {text: "Давай, до зустрічі", label: UK, tag: surzhyk}
+  - {text: "Ну шо, по пиву?", label: UK, tag: surzhyk}
+  - {text: "Я не знаю, шо делать", label: RU, tag: surzhyk}
+  - {text: "Шо тут сказать", label: UK, tag: surzhyk, note: "короткий інфінітив «сказать» — розмовна українська"}
+  - {text: "Треба чекать, нема куди спішить", label: UK, tag: surzhyk}
+  - {text: "Шо, опять?", label: RU, tag: surzhyk}
+  - {text: "Ну ладно, я пішов", label: UK, tag: surzhyk}
+
+  # --- mixed_quote: цитати не рахуються ---
+  - {text: "Він написав «что вы делаете», я в шоці", label: UK, tag: mixed_quote}
+  - {text: "Ахахах, «спасибо за внимание» 😂", label: RU, tag: mixed_quote}
+  - {text: "Цитую: “мы никогда не сдадимся”. Ну-ну.", label: RU, tag: mixed_quote}
+  - {text: "«Что вы делаете?» — спитав він.", label: UK, tag: mixed_quote}
+  - {text: "Мама каже: \"ешь суп\"", label: UK, tag: mixed_quote}
+  - {text: "Він сказав \"привет\" і пішов", label: UK, tag: mixed_quote}
+  - {text: "Знову ці їхні «братские народы»", label: UK, tag: mixed_quote}
+  - {text: "«Где деньги?» — питання дня", label: UK, tag: mixed_quote}
+  - {text: "Що значить «давай по-братски»?", label: UK, tag: mixed_quote}
+  - {text: "Хтось бачив цей «кремлевский» указ?", label: UK, tag: mixed_quote}
+  - {text: "«Ну и что»", label: RU, tag: mixed_quote, note: "усе повідомлення в лапках — рахуємо як звичайне"}
+  - {text: "Он ответил «ок»", label: RU, tag: mixed_quote}
+
+  # --- shared_words: однакові в обох мовах, бот мовчить ---
+  - {text: "Мама прийде", label: UK, tag: shared_words}
+  - {text: "Так, давай", label: UK, tag: shared_words}
+  - {text: "Там дома", label: UK, tag: shared_words}
+  - {text: "Ага, давай завтра", label: UK, tag: shared_words}
+  - {text: "Ну так", label: UK, tag: shared_words}
+  - {text: "Окей, норм", label: UK, tag: shared_words}
+  - {text: "Лол", label: UK, tag: shared_words}
+  - {text: "Ахаха", label: UK, tag: shared_words}
+  - {text: "Мама папа", label: UK, tag: shared_words}
+  - {text: "Кава або чай", label: UK, tag: shared_words}
+  - {text: "Банан", label: UK, tag: shared_words}
+  - {text: "Футбол", label: UK, tag: shared_words}
+  - {text: "Супер, клас", label: UK, tag: shared_words}
+  - {text: "Добре, давай", label: UK, tag: shared_words}
+  - {text: "Ну давай", label: UK, tag: shared_words}
+  - {text: "Так, звісно", label: UK, tag: shared_words}
+  - {text: "Він тут", label: UK, tag: shared_words}
+  - {text: "Там холодно", label: UK, tag: shared_words}
+  - {text: "Сумка", label: UK, tag: shared_words}
+  - {text: "Машина", label: UK, tag: shared_words}
+
+  # --- names_places ---
+  - {text: "Київ", label: UK, tag: names_places}
+  - {text: "Харків топ", label: UK, tag: names_places}
+  - {text: "Одеса", label: UK, tag: names_places}
+  - {text: "Москва", label: UK, tag: names_places}
+  - {text: "Петро Порошенко", label: UK, tag: names_places}
+  - {text: "Зеленський сьогодні виступав", label: UK, tag: names_places}
+  - {text: "Путин хуйло", label: UNKNOWN, tag: names_places, note: "«путин» — рішення власника (виключення чи ні)"}
+  - {text: "Олена, ти де?", label: UK, tag: names_places}
+  - {text: "Дніпро чи Запоріжжя?", label: UK, tag: names_places}
+  - {text: "Маша приїхала", label: UK, tag: names_places}
+
+  # --- emoji_links ---
+  - {text: "😂😂😂", label: UK, tag: emoji_links}
+  - {text: "https://youtube.com/watch?v=abc", label: UNKNOWN, tag: emoji_links}
+  - {text: "Дивись https://example.com 🔥", label: UK, tag: emoji_links}
+  - {text: "👍", label: UK, tag: emoji_links}
+  - {text: "@vasya глянь", label: UK, tag: emoji_links}
+  - {text: "Смотри https://example.com", label: RU, tag: emoji_links}
+  - {text: "Що це? https://t.me/x", label: UK, tag: emoji_links}
+  - {text: "#новини Київ", label: UK, tag: emoji_links}
+  - {text: "/start", label: UNKNOWN, tag: emoji_links}
+  - {text: "ok 👌", label: UNKNOWN, tag: emoji_links}
+
+  # --- uk_slang ---
+  - {text: "Шо по чім?", label: UK, tag: uk_slang}
+  - {text: "Та ну нафіг", label: UK, tag: uk_slang}
+  - {text: "Це жесть", label: UK, tag: uk_slang}
+  - {text: "Кринж якийсь", label: UK, tag: uk_slang}
+  - {text: "Пасіба, бро", label: UK, tag: uk_slang}
+  - {text: "Йой, як файно", label: UK, tag: uk_slang}
+  - {text: "Шо за діч?", label: UK, tag: uk_slang}
+  - {text: "Та йди ти", label: UK, tag: uk_slang}
+  - {text: "Гайда", label: UK, tag: uk_slang}
+  - {text: "Хай буде", label: UK, tag: uk_slang}
+  - {text: "Ото таке", label: UK, tag: uk_slang}
+  - {text: "Овва", label: UK, tag: uk_slang}
+
+  # --- ru_slang ---
+  - {text: "Чё как?", label: RU, tag: ru_slang}
+  - {text: "Капец", label: RU, tag: ru_slang}
+  - {text: "Пипец какой-то", label: RU, tag: ru_slang}
+  - {text: "Нифига себе", label: RU, tag: ru_slang}
+  - {text: "Охуеть", label: RU, tag: ru_slang}
+  - {text: "Ваще огонь", label: RU, tag: ru_slang}
+  - {text: "Чо за дичь", label: RU, tag: ru_slang}
+  - {text: "Ну ты даешь", label: RU, tag: ru_slang}
+  - {text: "Блин, опять", label: RU, tag: ru_slang}
+  - {text: "Пасиб", label: RU, tag: ru_slang}
+  - {text: "Ахуеть просто", label: RU, tag: ru_slang}
+  - {text: "Короче, забей", label: RU, tag: ru_slang}
+
+  # --- threshold: навколо порогу 85 % українських слів ---
+  - {text: "Сейчас ми підемо до бабусі на вечерю, бо вона чекає", label: UK, tag: threshold, note: "6 uk + 1 ru = 0.86"}
+  - {text: "Вообще ми підемо до бабусі, бо чекає", label: RU, tag: threshold, note: "5 uk + 1 ru = 0.83"}
+  - {text: "Я дуже хочу поїхати в Карпати влітку, бо там гарно і спокійно, понятно", label: UK, tag: threshold, note: "7 uk + 1 ru = 0.875"}
+  - {text: "Ну шо, ідемо, сейчас буде", label: RU, tag: threshold, note: "3 uk + 1 ru = 0.75"}
+  - {text: "Слухай, я вже казав, що сьогодні не можу, бо працюю допізна, извини", label: UK, tag: threshold, note: "7 uk + 1 ru = 0.875"}
+  - {text: "Слухай, я вже казав, що сьогодні не можу, извини, короче, потом", label: RU, tag: threshold, note: "5 uk + 2 ru = 0.71"}
+  - {text: "Ми вже вдома, все добре, дякую, що питаєте, спасибо", label: UK, tag: threshold, note: "6 uk + 1 ru = 0.86"}
+  - {text: "Вже вдома, все добре, спасибо", label: RU, tag: threshold, note: "3 uk + 1 ru = 0.75"}
+
+  # --- latin_i: латинська i замість української і ---
+  - {text: "Привiт, як справи?", label: UK, tag: latin_i}
+  - {text: "Сьогоднi дуже холодно", label: UK, tag: latin_i}
+  - {text: "Hi, як ти?", label: UK, tag: latin_i}
+  - {text: "Ok, буду через 5 хвилин", label: UK, tag: latin_i}
+  - {text: "Hello, как дела?", label: RU, tag: latin_i}
+  - {text: "Дякую, все ok", label: UK, tag: latin_i}
+
+  # --- hard_ru: російська без маркованих слів ---
+  - {text: "Давайте встретимся завтра.", label: RU, tag: ru_plain}
+  - {text: "Кот спит на моей клавиатуре.", label: RU, tag: ru_plain}
+  - {text: "Сто процентов", label: RU, tag: ru_plain}
+  - {text: "Давай завтра в кино", label: RU, tag: hard_ru, note: "кино (укр. кіно) — розпізнає лише оцінювач"}
+  - {text: "Мама дома", label: UNKNOWN, tag: shared_words, note: "«дома» є і в українській"}
+  - {text: "Красиво поют", label: RU, tag: hard_ru}
+  - {text: "Пиши мне", label: RU, tag: ru_plain}
+
+  # --- написано окремо, без огляду на словники (контрольний набір) ---
+  - {text: "Слухай, а ти вже бачив новий трейлер? Там такий сюжет закручений", label: UK, tag: uk_plain}
+  - {text: "Мені треба до лікаря на третю, тож на роботі буду після обіду", label: UK, tag: uk_plain}
+  - {text: "Хлопці, хто може підвезти мене до вокзалу?", label: UK, tag: uk_plain}
+  - {text: "Вибачте за запізнення, маршрутка зламалася", label: UK, tag: uk_plain}
+  - {text: "Нагадую: збори завтра о десятій, не запізнюйтесь", label: UK, tag: uk_plain}
+  - {text: "Я сьогодні приготувала вареники з вишнями", label: UK, tag: uk_plain}
+  - {text: "Скільки можна сидіти в телефоні?", label: UK, tag: uk_plain}
+  - {text: "Хто бере пиво, а хто чіпси?", label: UK, tag: uk_plain}
+  - {text: "Світла немає вже шість годин", label: UK, tag: uk_plain}
+  - {text: "Обіцяли, що ввімкнуть о п'ятій", label: UK, tag: uk_plain}
+  - {text: "Не можу знайти ключі від машини", label: UK, tag: uk_plain}
+  - {text: "Ура, мене взяли на нову роботу!", label: UK, tag: uk_plain}
+  - {text: "Вітаю з днем народження, бажаю всього найкращого", label: UK, tag: uk_plain}
+  - {text: "Скинь фотки з вечірки", label: UK, tag: uk_plain}
+  - {text: "Ну то як, домовились на суботу?", label: UK, tag: uk_plain}
+  - {text: "Він завжди спізнюється", label: UK, tag: uk_plain}
+  - {text: "Коротше, я передумав", label: UK, tag: uk_plain}
+  - {text: "Та я жартую", label: UK, tag: uk_plain}
+  - {text: "Ти серйозно?", label: UK, tag: uk_plain}
+  - {text: "Який жах", label: UK, tag: uk_plain}
+  - {text: "Погода сьогодні просто чудова", label: UK, tag: uk_plain}
+  - {text: "Діти пішли до школи, нарешті тиша", label: UK, tag: uk_plain}
+  - {text: "Купив нову гітару, тепер вчуся грати", label: UK, tag: uk_plain}
+  - {text: "Кіт знову скинув горщик з вазоном", label: UK, tag: uk_plain}
+  - {text: "Чекаю на посилку з Нової пошти третій день", label: UK, tag: uk_plain}
+  - {text: "Ми переїхали в нову квартиру", label: UK, tag: uk_plain}
+  - {text: "Дружина просить купити ще молока", label: UK, tag: uk_plain}
+  - {text: "Голова болить від цього шуму", label: UK, tag: uk_plain}
+  - {text: "Зустрінемося біля фонтану", label: UK, tag: uk_plain}
+  - {text: "Я не встигаю, почніть без мене", label: UK, tag: uk_plain}
+  - {text: "Мені подобається твоя ідея", label: UK, tag: uk_plain}
+  - {text: "Шкода, що так вийшло", label: UK, tag: uk_plain}
+  - {text: "Він мовчить уже годину", label: UK, tag: uk_plain}
+  - {text: "Ходімо гуляти, поки сонце", label: UK, tag: uk_plain}
+  - {text: "Давай подзвоню тобі ввечері", label: UK, tag: uk_plain}
+  - {text: "Відправив тобі файл на пошту", label: UK, tag: uk_plain}
+  - {text: "Тримайся, все буде добре", label: UK, tag: uk_plain}
+  - {text: "Слава Україні!", label: UK, tag: uk_plain}
+  - {text: "Героям слава", label: UK, tag: uk_plain}
+  - {text: "Смачного", label: UK, tag: uk_plain}
+  - {text: "Добраніч усім", label: UK, tag: uk_plain}
+  - {text: "Доброго ранку, друзі", label: UK, tag: uk_plain}
+  - {text: "Хтось замовляв піцу?", label: UK, tag: uk_plain}
+  - {text: "Я в магазині, що ще треба?", label: UK, tag: uk_plain}
+  - {text: "Сестра народила, вітайте нас", label: UK, tag: uk_plain}
+  - {text: "Ну і спека сьогодні", label: UK, tag: uk_plain}
+  - {text: "Автобус знову не приїхав", label: UK, tag: uk_plain}
+  - {text: "Дивлюся матч, наші виграють", label: UK, tag: uk_plain}
+  - {text: "Мій син сьогодні сам зав'язав шнурки", label: UK, tag: uk_plain}
+  - {text: "Я помилився, вибач", label: UK, tag: uk_plain}
+  - {text: "Він співає краще за всіх", label: UK, tag: uk_plain}
+  - {text: "Продам велосипед, майже новий", label: UK, tag: uk_plain}
+  - {text: "Мию вікна, бо весна", label: UK, tag: uk_plain}
+  - {text: "Не шиє машинка, допоможіть", label: UK, tag: uk_plain}
+  - {text: "Його кия зламався на турнірі", label: UK, tag: uk_plain}
+  - {text: "Закрию двері сам", label: UK, tag: uk_plain}
+  - {text: "Вона вчиться на юриста", label: UK, tag: uk_plain}
+  - {text: "Мені все одно", label: UK, tag: uk_plain}
+  - {text: "Кожна людина має право на помилку", label: UK, tag: uk_plain}
+  - {text: "Розумний сам, а дурний з людьми", label: UK, tag: uk_plain}
+  - {text: "Слухай, а где тут туалет?", label: RU, tag: ru_plain}
+  - {text: "Когда будет свет, не знаете?", label: RU, tag: ru_plain}
+  - {text: "Ребята, кто может подвезти до вокзала?", label: RU, tag: ru_plain}
+  - {text: "Извините за опоздание, маршрутка сломалась", label: RU, tag: ru_plain}
+  - {text: "Напоминаю, собрание завтра в десять", label: RU, tag: ru_plain}
+  - {text: "Я сегодня приготовила вареники с вишней", label: RU, tag: ru_plain}
+  - {text: "Сколько можно сидеть в телефоне?", label: RU, tag: ru_plain}
+  - {text: "Кто берет пиво, а кто чипсы?", label: RU, tag: ru_plain}
+  - {text: "Света нет уже шесть часов", label: RU, tag: ru_plain}
+  - {text: "Обещали включить в пять", label: RU, tag: hard_ru}
+  - {text: "Не могу найти ключи от машины", label: RU, tag: ru_plain}
+  - {text: "Ура, меня взяли на новую работу!", label: RU, tag: ru_plain}
+  - {text: "Поздравляю с днем рождения", label: RU, tag: ru_plain}
+  - {text: "Скинь фотки с вечеринки", label: RU, tag: hard_ru}
+  - {text: "Ну так что, договорились на субботу?", label: RU, tag: ru_plain}
+  - {text: "Он всегда опаздывает", label: RU, tag: ru_plain}
+  - {text: "Короче, я передумал", label: RU, tag: hard_ru}
+  - {text: "Да я шучу", label: RU, tag: hard_ru}
+  - {text: "Ты серьезно?", label: RU, tag: ru_plain}
+  - {text: "Какой ужас", label: RU, tag: ru_plain}
+  - {text: "Погода сегодня просто отличная", label: RU, tag: ru_plain}
+  - {text: "Купил новую гитару, теперь учусь играть", label: RU, tag: ru_plain}
+  - {text: "Кот опять скинул горшок с цветком", label: RU, tag: ru_plain}
+  - {text: "Жду посылку третий день", label: RU, tag: ru_plain}
+  - {text: "Мы переехали в новую квартиру", label: RU, tag: ru_plain}
+  - {text: "Голова болит от этого шума", label: RU, tag: ru_plain}
+  - {text: "Встретимся у фонтана", label: RU, tag: ru_plain}
+  - {text: "Я не успеваю, начинайте без меня", label: RU, tag: ru_plain}
+  - {text: "Мне нравится твоя идея", label: RU, tag: ru_plain}
+  - {text: "Жаль, что так получилось", label: RU, tag: ru_plain}
+  - {text: "Пошли гулять, пока солнце", label: RU, tag: ru_plain}
+  - {text: "Давай позвоню тебе вечером", label: RU, tag: ru_plain}
+  - {text: "Отправил тебе файл на почту", label: RU, tag: ru_plain}
+  - {text: "Держись, все будет хорошо", label: RU, tag: ru_plain}
+  - {text: "Приятного аппетита", label: RU, tag: hard_ru}
+  - {text: "Спокойной ночи всем", label: RU, tag: ru_plain}
+  - {text: "Доброе утро, друзья", label: RU, tag: ru_plain}
+  - {text: "Кто-то заказывал пиццу?", label: RU, tag: ru_plain}
+  - {text: "Я в магазине, что еще надо?", label: RU, tag: ru_plain}
+  - {text: "Ну и жара сегодня", label: RU, tag: ru_plain}
+  - {text: "Автобус опять не приехал", label: RU, tag: ru_plain}
+  - {text: "Смотрю матч, наши выигрывают", label: RU, tag: ru_plain}
+  - {text: "Продам велосипед, почти новый", label: RU, tag: ru_plain}
+  - {text: "Мне все равно", label: RU, tag: ru_plain}
+  - {text: "Каждый человек имеет право на ошибку", label: RU, tag: ru_plain}
+  - {text: "Ну шо, пошли на пиво, а то скучно", label: RU, tag: surzhyk, note: "шо uk; скучно ru; пошли/на/пиво/а/то спільні → 0.5"}
+  - {text: "Я вже дома, все норм, спасибо", label: RU, tag: surzhyk}
+  - {text: "Та не, я сегодня не можу", label: RU, tag: surzhyk}
+  - {text: "Ну шо там, свет дали?", label: UK, tag: surzhyk, note: "«свет» без маркера; шо uk → UK (суржик, межовий)"}
+  - {text: "Капєц, знову тривога", label: UK, tag: surzhyk}
