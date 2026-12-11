@@ -248,12 +248,13 @@ P50+ — лише після P41 і окремого рішення власни
 
 ### Фаза 2 — Telegram
 
-#### P20 · Бот на aiogram (L) — *P12, P15, P17a–c, P18*
+#### P20 · Бот на aiogram (L) — *P12, P15, P17a–c, P18* — ✅ зроблено (без перевірки на живому Telegram — це P40)
 - `bot.py`: `Dispatcher` + `Router`; хендлери `message(F.text)` і `my_chat_member`. Перетворення `Message → Request` за розділом 5.1 (фільтр, тригер, reply-адресат).
 - Надсилання: `reply_parameters=ReplyParameters(message_id=…, allow_sending_without_reply=True)`, `parse_mode=HTML`, `link_preview_options=LinkPreviewOptions(is_disabled=True)`. Помилки Telegram (`TelegramForbiddenError`, `TelegramBadRequest`) — лог `WARNING`, без падіння. На 429 — повтор після `retry_after` (aiogram middleware або ручний retry один раз).
 - Запуск: `await bot.delete_webhook(drop_pending_updates=True)`, `dp.start_polling(bot, allowed_updates=['message','my_chat_member'])`. Graceful shutdown на SIGTERM: закрити httpx і SQLite.
 - `__main__.py`: `python -m petlyuryk`.
 - **Приймання:** юніт-тести перетворення `Message → Request` на 6+ фікстурах (приват, група з тригером, група без, reply боту, reply іншому, переслане); ручна перевірка на **тестовому** боті (P40).
+- **Результат P20:** `bot.py`: чисті `message_to_request`, `is_bot_added`, `BotLogic` (повертає `Outgoing`, нічого не надсилає сам), `send_with_retry` (один повтор на 429; інші помилки Telegram — WARNING), `build_pipeline` (rules → russian → intents → dunno), `run_bot`. Додатково до плану: ігноруються `is_automatic_forward` (пости каналу в групі обговорення); у форумах «відповідь» на корінь гілки не вважається reply, а відповідь іде в ту саму гілку (`message_thread_id`); `/start@bot` теж працює; невалідний токен → `invalid_token` і код виходу 1. Старт перевірено до `getMe` (lingua, SQLite підіймаються); з робочої машини api.telegram.org недоступний.
 
 #### P21 · Healthcheck (S) — *P20*
 - Фонова задача раз на 30 с пише час у `/tmp/heartbeat`; `petlyuryk.healthcheck` завершується з кодом 1, якщо файлу немає або він старший за 90 с.

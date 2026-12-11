@@ -1,7 +1,8 @@
-"""Точка входу: ``python -m petlyuryk``. Повний запуск бота — у P20."""
+"""Точка входу: ``python -m petlyuryk``."""
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import sys
 
@@ -30,7 +31,9 @@ def main() -> None:
     settings = load_settings()
     configure_logging(settings.log_level)
     log_event(logging.getLogger(__name__), logging.INFO, "startup", db_path=settings.db_path)
-    raise SystemExit("Бот ще не реалізовано (див. docs/MODERNIZATION_PLAN.md, P20).")
+    from petlyuryk.bot import run_bot
+
+    asyncio.run(run_bot(settings))
 
 
 if __name__ == "__main__":
