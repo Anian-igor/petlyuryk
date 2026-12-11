@@ -1,0 +1,11 @@
+[Unit]
+Description=Щоночі перевіряти оновлення Петлюрика
+
+[Timer]
+# 04:00 за Києвом (+ до 15 хв випадкової затримки); якщо сервер був вимкнений — запуск після ввімкнення.
+OnCalendar=*-*-* 04:00:00 Europe/Kyiv
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
