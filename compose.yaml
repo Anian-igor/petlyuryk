@@ -2,6 +2,10 @@
 # Підготовка: cp .env.example .env && вписати PETLYURYK_TELEGRAM_TOKEN.
 # Запуск: docker compose pull && docker compose up -d
 # Тег образу: TAG=sha-abc1234 docker compose up -d (за замовчуванням latest).
+# Окреме ім'я проєкту: старий бот теж жив у теці «petlyuryk», і з однаковим іменем compose
+# вважав би його контейнери своїми (і замінив би старий контейнер bot новим).
+name: petlyuryk-v4
+
 services:
   bot:
     image: ghcr.io/anian-igor/petlyuryk:${TAG:-latest}
