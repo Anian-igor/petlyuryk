@@ -22,7 +22,8 @@ from __future__ import annotations
 
 import logging
 import random
-from collections.abc import Callable
+import time
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
 import regex
@@ -180,12 +181,28 @@ def is_addressed(request: Request) -> bool:
 
 LOW_SCORE_ANSWER = "Мені здалось, чи ти биканув?"
 
+# Інформаційні команди, на які бот відповідає в групі й без звертання (рішення власника 2026-12-11).
+DEFAULT_UNADDRESSED_INTENTS = (
+    "warship",
+    "alert.all",
+    "alert.rate",
+    "market.rate.all",
+    "market.rate.currency",
+)
+# Без звертання команда має бути коротким повідомленням і впевнено збігатися з прикладом —
+# щоб «ця русня знову обстріляла Харків» не викликало статистику втрат.
+UNADDRESSED_MAX_WORDS = 4
+UNADDRESSED_MIN_SCORE = 0.6
+
 
 class IntentsHandler:
     """Хендлер конвеєра: розпізнає інтент і формує відповідь (статичну або через функцію ``handler``).
 
-    Працює лише для адресованих боту повідомлень (``is_addressed``). Логіка реакцій, «nice try» і
-    низького score — дослівно з legacy/src/neural/modules/module-ua-core.ts.
+    Працює для адресованих боту повідомлень (``is_addressed``). Інтенти з ``unaddressed_intents``
+    («русня», «тривога Київ», «курс») спрацьовують у групі й без звертання — якщо повідомлення коротке
+    (до ``UNADDRESSED_MAX_WORDS`` змістовних слів), збіг упевнений (score ≥ ``UNADDRESSED_MIN_SCORE``),
+    і та сама команда в цьому чаті не відповідала без звертання останні ``unaddressed_cooldown`` секунд.
+    Логіка реакцій, «nice try» і низького score — дослівно з legacy/src/neural/modules/module-ua-core.ts.
     """
 
     def __init__(
@@ -198,6 +215,9 @@ class IntentsHandler:
         matcher: IntentMatcher | None = None,
         random_fn: Callable[[], float] = random.random,
         choice_fn: Callable[[list[str]], str] = random.choice,
+        unaddressed_intents: Iterable[str] = DEFAULT_UNADDRESSED_INTENTS,
+        unaddressed_cooldown: float = 60,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._res = resources or load_resources()
         self._matcher = matcher or IntentMatcher(self._res)
@@ -207,12 +227,36 @@ class IntentsHandler:
         self._alerts_url = alerts_url
         self._random = random_fn
         self._choice = choice_fn
+        self._unaddressed = frozenset(unaddressed_intents)
+        unknown = self._unaddressed - set(self._intents)
+        if unknown:
+            raise ValueError(f"невідомі інтенти для роботи без звертання: {sorted(unknown)}")
+        self._unaddressed_cooldown = unaddressed_cooldown
+        self._clock = clock
+        self._last_unaddressed: dict[tuple[int, str], float] = {}
+
+    def _allowed_unaddressed(self, request: Request, found: IntentMatch) -> bool:
+        if found.intent not in self._unaddressed or found.score < UNADDRESSED_MIN_SCORE:
+            return False
+        words = [t for t in tokenize(request.text) if t not in _FILLER]
+        if len(words) > UNADDRESSED_MAX_WORDS:
+            return False
+        key = (request.chat_id, found.intent)
+        now = self._clock()
+        last = self._last_unaddressed.get(key)
+        if last is not None and now - last < self._unaddressed_cooldown:
+            return False
+        self._last_unaddressed[key] = now
+        return True
 
     async def __call__(self, request: Request) -> Response | None:
-        if not is_addressed(request):
+        addressed = is_addressed(request)
+        if not addressed and not self._unaddressed:
             return None
         found = self._matcher.match(request.text)
         if found is None:
+            return None
+        if not addressed and not self._allowed_unaddressed(request, found):
             return None
         intent = self._intents[found.intent]
         text, reply_to = await self._answer(intent, found, request)

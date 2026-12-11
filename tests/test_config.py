@@ -86,3 +86,12 @@ def test_configure_logging_format(capsys: pytest.CaptureFixture[str]) -> None:
     log_event(logging.getLogger("x"), logging.INFO, "startup", a=1)
     line = capsys.readouterr().err.strip()
     assert line.endswith(" INFO startup a=1") and line[4] == "-"
+
+
+def test_unaddressed_intents(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PETLYURYK_TELEGRAM_TOKEN", "t")
+    assert Settings().unaddressed_intent_ids()[0] == "warship"  # type: ignore[call-arg]
+    monkeypatch.setenv("PETLYURYK_UNADDRESSED_INTENTS", " warship , statistics ,")
+    assert Settings().unaddressed_intent_ids() == ["warship", "statistics"]  # type: ignore[call-arg]
+    monkeypatch.setenv("PETLYURYK_UNADDRESSED_INTENTS", "")
+    assert Settings().unaddressed_intent_ids() == []  # type: ignore[call-arg]

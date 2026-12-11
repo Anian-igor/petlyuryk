@@ -135,7 +135,14 @@ def build_pipeline(
         name="russian",
     )
     pipeline.add(
-        IntentsHandler(storage=storage, http=http, alerts_url=settings.alerts_url, resources=res),
+        IntentsHandler(
+            storage=storage,
+            http=http,
+            alerts_url=settings.alerts_url,
+            resources=res,
+            unaddressed_intents=settings.unaddressed_intent_ids(),
+            unaddressed_cooldown=settings.unaddressed_cooldown_seconds,
+        ),
         name="intents",
     )
     pipeline.add(DunnoHandler(res), name="dunno")

@@ -36,6 +36,15 @@ class Settings(BaseSettings):
     ru_reply_probability: float = Field(default=1.0, ge=0.0, le=1.0)
     ru_cooldown_seconds: int = Field(default=120, ge=0)
 
+    # Команди, які працюють у групі без звертання «Петлюрику» (id з data/intents.yaml, через кому;
+    # порожньо — вимкнути). Та сама команда без звертання — не частіше ніж раз
+    # на UNADDRESSED_COOLDOWN_SECONDS у чаті.
+    unaddressed_intents: str = "warship,alert.all,alert.rate,market.rate.all,market.rate.currency"
+    unaddressed_cooldown_seconds: int = Field(default=60, ge=0)
+
+    def unaddressed_intent_ids(self) -> list[str]:
+        return [i.strip() for i in self.unaddressed_intents.split(",") if i.strip()]
+
     def detector_config(self) -> DetectorConfig:
         """Пороги детектора з налаштувань (решта параметрів — за замовчуванням)."""
         return DetectorConfig(

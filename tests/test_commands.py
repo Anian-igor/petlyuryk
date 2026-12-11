@@ -245,3 +245,99 @@ async def test_alert_for_region(handler: IntentsHandler, make_request: Callable[
     assert kyiv is not None and (kyiv.intent, kyiv.text) == ("intent.alert.all", "🔴 Київ — тривога!")
     assert lviv is not None and lviv.text == "🟢 Львівська область — тривоги немає."
     assert everything is not None and everything.text.endswith("м. Київ")
+
+
+# --- команди без звертання -----------------------------------------------------------------------
+
+WARSHIP_PAYLOAD = {"data": {"date": "2026-12-11", "stats": {"tanks": 1}, "increase": {"tanks": 0}}}
+ALERTS_PAYLOAD = {"states": {"м. Київ": {"enabled": True, "districts": {}}}}
+
+
+class Clock:
+    def __init__(self) -> None:
+        self.now = 1000.0
+
+    def __call__(self) -> float:
+        return self.now
+
+
+@pytest.fixture
+async def unaddressed(storage: Storage) -> AsyncIterator[tuple[IntentsHandler, Clock]]:
+    http = HttpClient(timeout=0.3)
+    clock = Clock()
+    yield (
+        IntentsHandler(
+            storage=storage,
+            http=http,
+            alerts_url="https://alerts.test/s.json",
+            choice_fn=first,
+            unaddressed_cooldown=60,
+            clock=clock,
+        ),
+        clock,
+    )
+    await http.aclose()
+
+
+def group(make_request: Callable[..., Request], text: str, **extra: object) -> Request:
+    return make_request(text=text, is_group=True, is_bot_trigger=False, **extra)
+
+
+async def test_unaddressed_commands_in_group(
+    unaddressed: tuple[IntentsHandler, Clock], make_request: Callable[..., Request]
+) -> None:
+    handler, _ = unaddressed
+    with respx.mock:
+        respx.get(WARSHIP_URL).respond(json=WARSHIP_PAYLOAD)
+        respx.get("https://alerts.test/s.json").respond(json=ALERTS_PAYLOAD)
+        warship = await handler(group(make_request, "русня"))
+        kyiv = await handler(group(make_request, "тривога Київ"))
+        rate = await handler(group(make_request, "Рівень тривоги?"))
+    assert warship is not None and warship.intent == "intent.warship"
+    assert kyiv is not None and kyiv.text == "🔴 Київ — тривога!"
+    assert rate is not None and rate.intent == "intent.alert.rate"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "ця русня знову обстріляла Харків сьогодні вночі",  # довге повідомлення
+        "русня знову обстріляла",  # непевний збіг
+        "анекдот",  # не в списку
+        "ти лох",  # не в списку
+        "стата",  # не в списку за замовчуванням
+    ],
+)
+async def test_unaddressed_ignores_chatter(
+    unaddressed: tuple[IntentsHandler, Clock], make_request: Callable[..., Request], text: str
+) -> None:
+    handler, _ = unaddressed
+    assert await handler(group(make_request, text)) is None
+
+
+async def test_unaddressed_cooldown_per_chat_and_command(
+    unaddressed: tuple[IntentsHandler, Clock], make_request: Callable[..., Request]
+) -> None:
+    handler, clock = unaddressed
+    with respx.mock:
+        respx.get(WARSHIP_URL).respond(json=WARSHIP_PAYLOAD)
+        assert await handler(group(make_request, "русня")) is not None
+        clock.now += 30
+        assert await handler(group(make_request, "русня")) is None
+        assert await handler(group(make_request, "русня", chat_id=555)) is not None  # інший чат
+        assert (
+            await handler(make_request(text="Петлюрику, русня", is_group=True)) is not None
+        )  # зі звертанням
+        clock.now += 31
+        assert await handler(group(make_request, "русня")) is not None
+
+
+async def test_unaddressed_disabled(storage: Storage, make_request: Callable[..., Request]) -> None:
+    h = IntentsHandler(storage=storage, http=HttpClient(), alerts_url="x", unaddressed_intents=())
+    assert await h(group(make_request, "як там рубль?")) is None
+    assert await h(make_request(text="як там рубль?", is_group=True)) is not None
+
+
+def test_unknown_unaddressed_intent_rejected(storage: Storage) -> None:
+    with pytest.raises(ValueError):
+        IntentsHandler(storage=storage, http=HttpClient(), alerts_url="x", unaddressed_intents=["nope"])

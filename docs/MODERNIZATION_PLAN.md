@@ -109,7 +109,9 @@ P01 → P02 → P03 ─┬→ P10 → P11 ─┬→ P12 ────────
                  │             ├→ P13 → P14🟡 → P15 ─┤
                  │             ├→ P16 → P17a,b,c ────┼→ P20 → P21 → P30 → P31 → P32 → P40 → P41
                  │             └→ P18 ───────────────┘
-Стан на 2026-12-11: усе до P32 включно ✅ (P14 — частково); далі P40/P41 — власник.
+Стан на 2026-12-11: усе до P41 включно ✅ — новий бот (`petlyuryk_mayachnya_bot`) працює в проді
+на сервері власника (/opt/petlyuryk, compose-проєкт `petlyuryk-v4`, нічне автооновлення).
+Відкрите: P14 п. 4 (розширити датасет), прибрати старий бот/Redis і `legacy/` після ~2026-12-25, ідеї P50+.
 P14 (датасет) можна починати одразу після P02, паралельно
 P50+ — лише після P41 і окремого рішення власника
 ```
@@ -240,7 +242,7 @@ P50+ — лише після P41 і окремого рішення власни
 - `reaction.upvote` / `reaction.downvote`: логіка reply-адресата і «nice try» — дослівно з `module-ua-core.ts`; `downvote` збільшує лічильник струменів чату (P18).
 - `handlers/dunno.py` — правило 5.1 п. 8.
 - **Приймання:** тест на кожну гілку upvote/downvote/dunno.
-- **Результат P17c:** `handlers/intents.py: IntentsHandler(storage=, http=, alerts_url=)` — хендлер конвеєра: `is_addressed` → `IntentMatcher` → відповідь (`intent.<id>`), диспетчер `handler:` з `intents.yaml` на функції `features/*`. Низький score: `score < min_score` → `low_score_answer` (exact-збіг завжди 1.0). Реакції upvote/downvote, «nice try» і `bump_piss` — як у legacy (струмінь рахується завжди). `handlers/dunno.py: DunnoHandler` — останній у конвеєрі. Матчер тепер не вважає командою текст, що точно дорівнює фразі з `dunno.utterances` («все», «гімно»), якщо це не приклад інтенту; spec P16 лишився 100 %.
+- **Результат P17c:** `handlers/intents.py: IntentsHandler(storage=, http=, alerts_url=)` — хендлер конвеєра: `is_addressed` → `IntentMatcher` → відповідь (`intent.<id>`), диспетчер `handler:` з `intents.yaml` на функції `features/*`. Низький score: `score < min_score` → `low_score_answer` (exact-збіг завжди 1.0). Реакції upvote/downvote, «nice try» і `bump_piss` — як у legacy (струмінь рахується завжди). `handlers/dunno.py: DunnoHandler` — останній у конвеєрі. **Доповнення 2026-12-11 (рішення власника):** інформаційні команди (`warship`, `alert.all`, `alert.rate`, `market.rate.all`, `market.rate.currency`; налаштовується `PETLYURYK_UNADDRESSED_INTENTS`) працюють у групі **без звертання**, якщо повідомлення ≤ 4 змістовних слів, score ≥ 0.6 і та сама команда в чаті не відповідала без звертання останні 60 с (`PETLYURYK_UNADDRESSED_COOLDOWN_SECONDS`). Матчер тепер не вважає командою текст, що точно дорівнює фразі з `dunno.utterances` («все», «гімно»), якщо це не приклад інтенту; spec P16 лишився 100 %.
 
 #### P18 · SQLite: лічильники і «стата» (S) — *P11* — ✅ зроблено
 - `storage.py`: таблиця `chats(chat_id TEXT PRIMARY KEY, title TEXT, processed INT, responded INT, piss INT, updated_at TEXT)`. Атомарні `INSERT … ON CONFLICT DO UPDATE SET x = x + 1`. Схема створюється на старті (`PRAGMA user_version` для майбутніх міграцій), `journal_mode=WAL`.
