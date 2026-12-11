@@ -172,7 +172,7 @@ P50+ — лише після P41 і окремого рішення власни
 - Логування: stdlib `logging`, формат `ts level event key=value`. Текст повідомлень — лише на `DEBUG`.
 - **Приймання:** без токена — зрозуміла помилка й вихід з кодом 1.
 
-#### P11 · Конвеєр обробки (S) — *P10*
+#### P11 · Конвеєр обробки (S) — *P10* — ✅ зроблено
 - `pipeline.py`: `@dataclass Request(id, chat_id, chat_title, is_group, user_id, username, first_name, text, is_bot_trigger, reply_to: ReplyTo | None)`, `ReplyTo(message_id, user_id, text, is_addressed_to_bot)`, `Response(intent, text, reply_to_message_id | None)`.
 - `Pipeline` — список async-хендлерів `(Request) -> Response | None`; перший не-`None` виграє (аналог `legacy/src/controller.ts`).
 - Фікстура `make_request(**overrides)` для тестів.
