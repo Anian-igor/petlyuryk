@@ -2,9 +2,10 @@
 # Оновлення Петлюрика на сервері: підтягнути свіжий образ і перезапустити, якщо він змінився.
 # Якщо новий контейнер не став healthy за HEALTH_TIMEOUT секунд — відкат на попередній образ.
 # Запускається systemd-таймером раз на ніч (deploy/petlyuryk-update.timer) або вручну.
+# Тека встановлення — та, де лежить цей скрипт (на рівень вище за deploy/), або PETLYURYK_DIR.
 set -euo pipefail
 
-DIR="${PETLYURYK_DIR:-/opt/petlyuryk}"
+DIR="${PETLYURYK_DIR:-$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)}"
 SERVICE=bot
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-180}"
 

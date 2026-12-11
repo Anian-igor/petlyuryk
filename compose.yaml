@@ -12,11 +12,13 @@ services:
     restart: unless-stopped
     env_file: .env
     volumes:
-      # не ./data — там лежать дані старого Redis
-      - ./state:/data
-      # виключення детектора: правите config/exceptions.txt на сервері — бот підхоплює за ~1 хв.
-      # Монтується тека, а не файл: інакше редактор, що зберігає через заміну файлу, «відірве» його.
-      - ./config:/app/config:ro
+      # База SQLite. За замовчуванням — ./state поруч із compose.yaml (не ./data — там дані старого Redis);
+      # іншу теку можна задати в .env: PETLYURYK_STATE_DIR=/media/docker/petlyuryk/state
+      - ${PETLYURYK_STATE_DIR:-./state}:/data
+      # Виключення детектора: правите config/exceptions.txt — бот підхоплює за ~1 хв. Інша тека:
+      # PETLYURYK_CONFIG_DIR=... Монтується тека, а не файл: інакше редактор, що зберігає через заміну
+      # файлу, «відірве» його від контейнера.
+      - ${PETLYURYK_CONFIG_DIR:-./config}:/app/config:ro
     stop_grace_period: 30s
     logging:
       driver: json-file

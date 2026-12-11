@@ -3,10 +3,19 @@
 Потрібно: Linux із Docker (Compose v2) і systemd, доступ до `ghcr.io`. Логін у GHCR не потрібен —
 пакет публічний.
 
+Бот можна поставити в **будь-яку теку**. Нижче вона позначена `$DIR`; задайте її один раз у сесії:
+
+```sh
+DIR=/opt/petlyuryk              # або, наприклад, DIR=/media/docker/petlyuryk
+```
+
+Усе, що потрібно боту, лежить у цій теці: код і `compose.yaml`, `.env`, база (`state/`) і виключення
+(`config/`). Скрипти самі визначають теку за своїм розташуванням, тож шлях ніде не прописаний жорстко.
+
 1. **Код і налаштування.**
    ```sh
-   sudo git clone -b v4 https://github.com/Anian-igor/petlyuryk.git /opt/petlyuryk
-   cd /opt/petlyuryk
+   sudo git clone -b v4 https://github.com/Anian-igor/petlyuryk.git "$DIR"
+   cd "$DIR"
    sudo cp .env.example .env && sudo nano .env      # PETLYURYK_TELEGRAM_TOKEN=...
    sudo chmod 600 .env
    ```
@@ -23,32 +32,55 @@
    ```
 4. **Перший запуск:**
    ```sh
-   cd /opt/petlyuryk && sudo ./deploy/update.sh
+   cd "$DIR" && sudo ./deploy/update.sh
    docker compose ps          # STATUS: healthy
    docker compose logs -f bot # має бути рядок "ready bot=..."
    ```
-5. **Нічне автооновлення:**
+5. **Нічне автооновлення** (о 04:00 за Києвом). Скрипт сам пропише в systemd шлях до вашої теки:
    ```sh
-   sudo cp deploy/petlyuryk-update.service deploy/petlyuryk-update.timer /etc/systemd/system/
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now petlyuryk-update.timer
-   systemctl list-timers petlyuryk-update.timer   # коли наступний запуск
+   sudo "$DIR/deploy/install-timer.sh"
    ```
+   Подивитися, що саме буде встановлено, нічого не змінюючи: `"$DIR/deploy/install-timer.sh" --print`.
+
+### Дані в іншій теці, ніж код
+
+Якщо хочете, щоб код лежав в одному місці, а база й виключення — в іншому (наприклад, на диску з
+резервними копіями), додайте в `.env`:
+
+```sh
+PETLYURYK_STATE_DIR=/media/docker/petlyuryk/state     # база SQLite (власник — UID 10001)
+PETLYURYK_CONFIG_DIR=/media/docker/petlyuryk/config   # тут має лежати exceptions.txt
+```
+
+Потім `docker compose up -d`. Ці змінні читає лише `docker compose`; бот у контейнері завжди бачить
+`/data` і `/app/config`.
+
+### Перенести вже встановленого бота в іншу теку
+
+```sh
+OLD=/opt/petlyuryk NEW=/media/docker/petlyuryk
+cd "$OLD" && docker compose down
+sudo mv "$OLD" "$NEW"
+cd "$NEW" && docker compose up -d && docker compose ps     # healthy
+sudo ./deploy/install-timer.sh                              # перепише шляхи в systemd
+```
+
+Ім'я проєкту `petlyuryk-v4` задане в `compose.yaml`, тож після переносу це той самий бот.
 
 ## Щоденна робота
 
-- **Слова-виключення:** `sudo nano /opt/petlyuryk/config/exceptions.txt` — бот підхопить зміни
-  протягом хвилини (у `docker compose logs bot` з'явиться `exceptions_reloaded`). Файл має бути
-  читабельним для всіх (`chmod 644`), бо контейнер працює не від root.
-
-- **Оновити зараз**, не чекаючи ночі: `sudo /opt/petlyuryk/deploy/update.sh`.
+- **Слова-виключення:** `sudo nano "$DIR/config/exceptions.txt"` — бот підхопить зміни протягом
+  хвилини (у `docker compose logs bot` з'явиться `exceptions_reloaded`). Файл має бути читабельним для
+  всіх (`chmod 644`), бо контейнер працює не від root.
+- **Оновити зараз**, не чекаючи ночі: `sudo "$DIR/deploy/update.sh"`.
 - **Журнал оновлень:** `journalctl -u petlyuryk-update.service`.
 - **Відкат** робиться сам: якщо новий контейнер за 3 хв не став healthy, скрипт повертає попередній
   образ і завершується з помилкою (видно в журналі).
 - **Закріпити версію вручну:** `TAG=sha-abc1234` у `.env`, потім `sudo ./deploy/update.sh`.
   Повернутися на автооновлення — прибрати `TAG` з `.env`.
+- **Оновити `compose.yaml` і скрипти** (скрипт оновлення їх не чіпає): `cd "$DIR" && sudo git pull`.
 - **Повернутися на старого бота (TypeScript):** `docker compose down` тут, `docker compose up -d` у
   теці старого бота. Його дані Redis лежать окремо і не змінювались.
 
-Без systemd замість кроку 5 можна додати в `crontab -e` (root):
+Без systemd замість кроку 5 можна додати в `crontab -e` (root), підставивши свою теку:
 `0 4 * * * /opt/petlyuryk/deploy/update.sh >> /var/log/petlyuryk-update.log 2>&1`

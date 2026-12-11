@@ -59,8 +59,9 @@
 ## Запуск
 
 Бот працює в Docker; готовий образ — `ghcr.io/anian-igor/petlyuryk:latest` (amd64 і arm64), збирається
-GitHub Actions з гілки `v4`. Встановлення на сервер, нічне автооновлення й відкат —
-[`deploy/README.md`](deploy/README.md).
+GitHub Actions з гілки `v4`. Ставити можна в будь-яку теку (`/opt/petlyuryk`, `/media/docker/petlyuryk`…),
+базу й виключення можна винести окремо (`PETLYURYK_STATE_DIR`, `PETLYURYK_CONFIG_DIR`). Встановлення,
+нічне автооновлення (`deploy/install-timer.sh`) і відкат — [`deploy/README.md`](deploy/README.md).
 
 Коротко:
 
@@ -92,13 +93,15 @@ docker compose up -d
 | `PETLYURYK_ALERTS_URL` | `https://vadimklimenko.com/map/statuses.json` | джерело тривог |
 | `PETLYURYK_LOG_LEVEL` | `INFO` | `DEBUG` пише в лог і тексти повідомлень |
 | `PETLYURYK_DB_PATH` | `/data/petlyuryk.db` | файл SQLite (у контейнері) |
+| `PETLYURYK_STATE_DIR` | `./state` | тека бази **на сервері** (лише для `docker compose`) |
+| `PETLYURYK_CONFIG_DIR` | `./config` | тека з `exceptions.txt` **на сервері** (лише для `docker compose`) |
 
 ### Словник виключень
 
 Слова, на які бот не реагує ніколи: імена, мемні вирази вашої групи, суржик, який у вас вважається нормою.
 Файл [`config/exceptions.txt`](config/exceptions.txt), одне слово в рядку або кілька через кому.
 
-Кожен, хто запускає бота у себе, править **свій** файл на сервері (`/opt/petlyuryk/config/exceptions.txt`):
+Кожен, хто запускає бота у себе, править **свій** файл на сервері (`<тека бота>/config/exceptions.txt`):
 тека `config/` підключена в контейнер, і бот перечитує файл приблизно раз на хвилину — без перезапуску й
 без перезбирання образу. У лозі з'явиться рядок `exceptions_reloaded count=…`. Файл у репозиторії — лише
 стартовий приклад; якщо ви правите його на сервері, а потім робите `git pull`, git може попросити
@@ -147,7 +150,7 @@ src/petlyuryk/
 config/exceptions.txt слова-виключення власника бота (перечитуються під час роботи)
   config.py storage.py http.py healthcheck.py
 tests/                pytest; tests/spec/ — специфікація зі старих тестів
-deploy/               update.sh, systemd-таймер, інструкція для сервера
+deploy/               update.sh, install-timer.sh (systemd), інструкція для сервера
 docs/                 план модернізації, опис детектора
 legacy/               старий TypeScript-код (лише довідка)
 ```

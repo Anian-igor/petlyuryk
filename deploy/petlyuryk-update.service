@@ -1,9 +1,0 @@
-[Unit]
-Description=Оновлення Петлюрика (docker compose pull + up)
-Wants=network-online.target docker.service
-After=network-online.target docker.service
-
-[Service]
-Type=oneshot
-Environment=PETLYURYK_DIR=/opt/petlyuryk
-ExecStart=/opt/petlyuryk/deploy/update.sh
