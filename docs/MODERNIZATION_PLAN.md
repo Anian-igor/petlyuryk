@@ -286,11 +286,12 @@ CMD ["python", "-m", "petlyuryk"]
 - **Приймання:** `docker compose up` на тестовому токені працює; ~~образ < 200 МБ~~ — **недосяжно**: бінарник `lingua-language-detector` 2.2 містить моделі всіх мов і важить ~290 МБ сам по собі; очікуваний розмір образу ~450 МБ. Для домашнього сервера прийнятно.
 - **Результат P30:** `Dockerfile` (як вище + `--no-editable`, кеш uv, `start-period=60s` для healthcheck, змінні `PETLYURYK_DB_PATH`/`PETLYURYK_HEARTBEAT_PATH`), `.dockerignore` (білий список: `pyproject.toml`, `uv.lock`, `src/`), `compose.yaml`. На робочій машині Docker немає — образ зібрано не було.
 
-#### P31 · GitHub Actions (S) — *P30*
+#### P31 · GitHub Actions (S) — *P30* — ✅ файли готові, перший запуск — після пуша `v4`
 - `ci.yml` (push/PR): `astral-sh/setup-uv`, `uv sync`, ruff, mypy, pytest (включно з порогом детектора).
 - `release.yml` (push у `v4`, згодом у основну гілку): збірка і пуш у GHCR з тегами `sha-<short>` і `latest` (`docker/build-push-action`, `permissions: packages: write`).
 - `dependabot.yml`: `uv`, `github-actions`, `docker` — щотижня.
 - Видалити старий `.github/workflows/neural.yaml`.
+- **Результат P31:** `ci.yaml` (усі гілки, крім `v4`, і PR: ruff, format, mypy, pytest, `eval_lang.py` з lingua), `release.yaml` (push у `v4`: тести → збірка amd64 і димова перевірка в контейнері (lingua, детектор, вихід без токена) → публікація `linux/amd64,linux/arm64` з тегами `sha-<short>` і `latest`), `dependabot.yml` (uv, github-actions, docker; щотижня, у `v4`). Версії дій — актуальні на 2026-12-11 (checkout v7, setup-uv v10, docker/* v4–v7). Перший CI-прогін із lingua закриває пункт P14 «перевірити в CI».
 
 #### P32 · Автооновлення на локальному сервері (S) — *P31*
 Сервер локальний, тож GitHub до нього не достукається. Оновлення **тягне сам сервер**:
