@@ -22,6 +22,7 @@ dev = [
     "ruff>=0.8",
     "mypy>=1.13",
     "types-PyYAML",
+    "types-regex>=2026.12.8.20261209",
 ]
 
 [build-system]
@@ -35,6 +36,7 @@ packages = ["src/petlyuryk"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 110

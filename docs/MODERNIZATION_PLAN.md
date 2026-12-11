@@ -89,7 +89,7 @@ Update ─► [1] фільтр ─► [2] звертання? ─► [3] слу�
 
 | Група | Що | Звідки в `legacy/` |
 |---|---|---|
-| Правила | 33 правила (glory.*, bandera.*, vinnytsia, kherson (злити дублікат), chornobaivka, belarus, warship, russophobia.*, huyryk, putin.*, arestovych, yermak (emoji), avakov, yushchenko.*, shrek, joke.*) | `src/regexp/index.ts`, `utils.ts` |
+| Правила | 32 правила (31 після злиття дубліката) (glory.*, bandera.*, vinnytsia, kherson (злити дублікат), chornobaivka, belarus, warship, russophobia.*, huyryk, putin.*, arestovych, yermak (emoji), avakov, yushchenko.*, shrek, joke.*) | `src/regexp/index.ts`, `utils.ts` |
 | Російська | пул відповідей: `ua-hostile-generic` + `ua-hostile-russian` + `ua-hostile-piss` + 9 рядків з `module-ru.ts` | `src/neural/modules/module-ru.ts`, `src/data/responses/` |
 | Команди | `market.rate.all`, `market.rate.currency` (сутність валюти) | `module-ua-market.ts` |
 | | `alert.all`, `alert.rate`, `alert.sandwich` | `module-ua-alert.ts` |
@@ -138,7 +138,7 @@ P50+ — лише після P41 і окремого рішення власни
   4. `ruff` (line-length 110, правила `E,F,I,UP,B,ASYNC`), `mypy` (`check_untyped_defs = true`), `.editorconfig` (4 пробіли для `.py`), `.gitignore` (Python-рядки вже додано).
 - **Приймання:** `uv run pytest` (порожній тест-смоук), `ruff` і `mypy` зелені; `legacy/` містить старий код.
 
-#### P02 · Перенести дані в YAML (M) — *P01*
+#### P02 · Перенести дані в YAML (M) — *P01* — ✅ зроблено
 - **Файли:** `src/petlyuryk/data/responses.yaml`, `src/petlyuryk/data/rules.yaml`, `src/petlyuryk/data/intents.yaml`, `src/petlyuryk/resources.py` (завантаження через `importlib.resources` + валідація pydantic-моделями). Назва модуля не `data.py`, бо `petlyuryk/data/` уже пакет.
 - **Кроки:**
   1. `responses.yaml` — усі пули з `legacy/src/data/responses/*.json` і `praises/`, `insults/` дослівно, плюс інлайн-масиви з TS-модулів. Пул `russian` = три hostile-пули + 9 рядків із `module-ru.ts`.
@@ -150,10 +150,10 @@ P50+ — лише після P41 і окремого рішення власни
        responses: ['Героям Слава!']
        probability: 1.0
      ```
-     `match` ∈ `part|full|start|end|raw` (як `matchPart/Full/Start/End` у `utils.ts`; `raw` — без обгортки, для emoji-правила). Два правила `kherson` злити в одне.
+     `match` ∈ `part|full|start|end|raw` (як `matchPart/Full/Start/End` у `utils.ts`; `raw` — без обгортки, для emoji-правила). Два правила `kherson` злити в одне (вийшло 31 правило).
   3. `intents.yaml` — кожен інтент з `legacy/src/neural/modules/*` (крім `ru`, `ru-hack`): `utterances`, `answers` або `handler: <назва>`, сутності (`currency` з `module-ua-market.ts`).
   4. Словники детектора вже є (`src/petlyuryk/data/lexicon/`), їх не чіпати.
-- **Приймання:** тест завантажує всі YAML без помилок; кількість правил = 33, інтентів = кількість у legacy мінус `None`-корпуси; жоден текст відповіді не загубився (тест порівнює множину рядків зі старими JSON).
+- **Приймання:** тест завантажує всі YAML без помилок; кількість правил = 31 (32 у старому коді, два `kherson` злито), інтентів = кількість у legacy мінус `None`-корпуси; жоден текст відповіді не загубився (тест порівнює множину рядків зі старими JSON).
 
 #### P03 · Специфікація зі старих тестів (S) — *P02*
 - **Кроки:** перенести кейси з `legacy/src/regexp/index.test.ts` (117) і `legacy/src/neural/index.test.ts` у `tests/spec/rules.yaml` і `tests/spec/intents.yaml` у форматі `{ text, expect_intent | null }`. Кейси «російська» з neural-тестів перенести в `tests/spec/russian.yaml` (`expect: RU`), «українська нейтральна» — з `expect: UK`.

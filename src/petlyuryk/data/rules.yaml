@@ -1,0 +1,313 @@
+# Regexp-правила. Перенесено з legacy/src/regexp/index.ts. Порядок має значення: перше правило, що
+# спрацювало, виграє (далі перевіряється probability; якщо випадіння не відбулося — правило пропускається,
+# і конвеєр іде до наступних).
+#
+# match:  part | full | start | end | raw — обгортки з legacy/src/regexp/utils.ts:
+#   part  : (?:^|\s|[.?,!]) PATTERN (?:$|\s|[.?,!])
+#   full  : ^\s* PATTERN \s*[.?,!]*?$
+#   start : ^\s* PATTERN (?:$|\s|[.?,!])
+#   end   : (?:^|\s|[.?,!]) PATTERN \s*[.?,!]*?$
+#   raw   : без обгортки (використовується лише emoji-правилом yermak)
+# flags:  "i" — без урахування регістру, "" — з урахуванням, "u" — unicode (для raw з \p{...}).
+# responses_pool: взяти відповіді з відповідного пулу в responses.yaml.
+# Два однакові правила kherson зі старого коду злито в одне (три тригери).
+- intent: glory.capitalize
+  triggers:
+  - match: part
+    pattern: україн[аиі]
+    flags: ''
+  responses:
+  - Україна пишеться з великої букви, синку.
+  probability: 1.0
+- intent: glory.ukraine
+  triggers:
+  - match: end
+    pattern: Слава Україні
+    flags: i
+  responses:
+  - Героям Слава!
+  probability: 1.0
+- intent: glory.nation
+  triggers:
+  - match: end
+    pattern: Слава Нації
+    flags: i
+  responses:
+  - Смерть ворогам!
+  probability: 1.0
+- intent: glory.over
+  triggers:
+  - match: full
+    pattern: Україна
+    flags: i
+  responses:
+  - Понад усе!
+  probability: 1.0
+- intent: bandera.father
+  triggers:
+  - match: full
+    pattern: батько наш - бандера
+    flags: i
+  - match: full
+    pattern: батько наш бандера
+    flags: i
+  responses:
+  - Україна - мати!
+  probability: 1.0
+- intent: bandera.fight
+  triggers:
+  - match: full
+    pattern: ми за україну
+    flags: i
+  responses:
+  - Будем воювати.
+  probability: 1.0
+- intent: vinnytsia
+  triggers:
+  - match: part
+    pattern: вінн?иц(я|і|ю)
+    flags: i
+  - match: part
+    pattern: вінн?ицьк(а|і|ий)
+    flags: i
+  - match: part
+    pattern: вінн?ичан(и|ин|ка)
+    flags: i
+  responses:
+  - Вінниця – кращий зі світів.
+  - Чи є міста кращі за Вінницю?
+  - Вінниця — то любов і щастя.
+  - Вінниця — то центр світу.
+  - Вінниця - то травневий сонячний день, солодка вата і оргазм.
+  - Я знов плакав усю ніч від щастя, коли згадав що я з Вінниці.
+  - Боже, дякую що я у Вінниці - тянки течуть, бидло боїться.
+  - Вінниця - це божий дар Україні.
+  - Вінниця – новий Бабилон.
+  - Вінниця - четвертий Рим.
+  probability: 1.0
+- intent: kherson
+  triggers:
+  - match: part
+    pattern: херсон(ські|ці|ка|ець)
+    flags: i
+  - match: part
+    pattern: херсон(у|і)?
+    flags: i
+  - match: part
+    pattern: херсон
+    flags: i
+  responses:
+  - Херсон - це Україна.
+  - Херсон - місто-герой.
+  - Херсон - то любов і щастя.
+  - Херсон - батьківщина кавунів.
+  - Херсон - база.
+  probability: 1.0
+- intent: chornobaivka
+  triggers:
+  - match: part
+    pattern: чорнобаїв(ка|ку|ці)
+    flags: i
+  responses:
+  - Чорнобаївка - русні роз'їбаївка.
+  probability: 1.0
+- intent: belarus
+  triggers:
+  - match: part
+    pattern: Жыве Беларусь
+    flags: i
+  - match: part
+    pattern: Живе Білорусь
+    flags: i
+  responses:
+  - Ще не вмерла.
+  probability: 1.0
+- intent: warship
+  triggers:
+  - match: full
+    pattern: рус(ь|с)кий во(є|е)нн(и|ы|ьі)й кораб(е)?ль
+    flags: i
+  responses:
+  - Йди нахуй!
+  probability: 1.0
+- intent: russophobia.short
+  triggers:
+  - match: full
+    pattern: наша русофоб(і|и)я
+    flags: i
+  - match: full
+    pattern: русофоб(і|и)я
+    flags: i
+  responses:
+  - Недостатня.
+  probability: 1.0
+- intent: russophobia.long
+  triggers:
+  - match: part
+    pattern: русофоб(і|и)я
+    flags: i
+  responses:
+  - Друзі, наша русофобія недостатня.
+  probability: 1.0
+- intent: huyryk
+  triggers:
+  - match: part
+    pattern: (Пиздюрику?),?
+    flags: i
+  - match: part
+    pattern: (Хуюрику?),?
+    flags: i
+  responses_pool: hostile_short
+  probability: 1.0
+- intent: putin.short
+  triggers:
+  - match: full
+    pattern: (путин|путін)
+    flags: i
+  responses:
+  - Хуйло!
+  probability: 1.0
+- intent: putin.long
+  triggers:
+  - match: part
+    pattern: (путин|путін)
+    flags: i
+  responses:
+  - Путін - хуйло.
+  probability: 1.0
+- intent: arestovych
+  triggers:
+  - match: part
+    pattern: п(и|і)здоболич
+    flags: i
+  - match: part
+    pattern: арестович
+    flags: i
+  responses:
+  - Арестович - малорос.
+  - Арестович - піздоболич.
+  - Арестович - лох.
+  probability: 1.0
+- intent: yermak
+  triggers:
+  - match: raw
+    pattern: ^(\p{Emoji_Presentation}|\s){3,}$
+    flags: u
+  responses:
+  - Єрмак, йди нахуй
+  - 👍🖕
+  probability: 1.0
+- intent: avakov
+  triggers:
+  - match: part
+    pattern: аваков
+    flags: i
+  responses:
+  - Аваков - чорт.
+  probability: 1.0
+- intent: yushchenko.short
+  triggers:
+  - match: full
+    pattern: ющенк(о|а|у)
+    flags: i
+  responses:
+  - Так!
+  probability: 1.0
+- intent: yushchenko.long
+  triggers:
+  - match: part
+    pattern: ющенк(о|а|у)
+    flags: i
+  responses:
+  - Ющенко - так!
+  probability: 1.0
+- intent: shrek
+  triggers:
+  - match: part
+    pattern: шрек
+    flags: i
+  responses:
+  - Шрек - це любов.
+  - Шрек - це життя.
+  - Слава Шреку!
+  probability: 1.0
+- intent: joke.a
+  triggers:
+  - match: full
+    pattern: а
+    flags: i
+  responses:
+  - Хуй на
+  probability: 1.0
+- intent: joke.da
+  triggers:
+  - match: end
+    pattern: да
+    flags: i
+  responses:
+  - Підора єда
+  - Хуй на
+  - Пізда
+  probability: 1.0
+- intent: joke.ni.greetings
+  triggers:
+  - match: full
+    pattern: ні
+    flags: i
+  responses:
+  - Hello! (Чи то було українською?)
+  - Привіт.
+  probability: 0.2
+- intent: joke.ni.other
+  triggers:
+  - match: end
+    pattern: мені
+    flags: i
+  responses:
+  - Рука в гавні.
+  - Рука в гімні.
+  - Рука в гівні.
+  probability: 1.0
+- intent: joke.chuesh
+  triggers:
+  - match: end
+    pattern: чуєш
+    flags: i
+  responses:
+  - На хую переночуєш.
+  probability: 1.0
+- intent: joke.ne
+  triggers:
+  - match: end
+    pattern: не
+    flags: i
+  - match: end
+    pattern: нє
+    flags: i
+  responses:
+  - Рука в гавнє.
+  probability: 1.0
+- intent: joke.net
+  triggers:
+  - match: end
+    pattern: (нєт|нет)
+    flags: i
+  responses:
+  - Підора атвєт.
+  probability: 1.0
+- intent: joke.ya
+  triggers:
+  - match: full
+    pattern: я
+    flags: i
+  responses:
+  - Головка від хуя.
+  probability: 1.0
+- intent: joke.privet
+  triggers:
+  - match: full
+    pattern: пр(і|и)в(є|е)т
+    flags: i
+  responses:
+  - Пукни в пакєт.
+  probability: 1.0
