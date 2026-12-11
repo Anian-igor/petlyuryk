@@ -237,10 +237,11 @@ P50+ — лише після P41 і окремого рішення власни
 - `handlers/dunno.py` — правило 5.1 п. 8.
 - **Приймання:** тест на кожну гілку upvote/downvote/dunno.
 
-#### P18 · SQLite: лічильники і «стата» (S) — *P11*
+#### P18 · SQLite: лічильники і «стата» (S) — *P11* — ✅ зроблено
 - `storage.py`: таблиця `chats(chat_id TEXT PRIMARY KEY, title TEXT, processed INT, responded INT, piss INT, updated_at TEXT)`. Атомарні `INSERT … ON CONFLICT DO UPDATE SET x = x + 1`. Схема створюється на старті (`PRAGMA user_version` для майбутніх міграцій), `journal_mode=WAL`.
 - `features/stats.py` — текст як у legacy: «У чаті {назва} було оброблено {N} повідомлень та надіслано {M} відповідей. Струменів відправлено: {P}.»
 - **Приймання:** тести на тимчасовій БД, включно з 100 паралельними інкрементами.
+- **Результат P18:** `Storage` (async context manager; `bump_processed/bump_responded/bump_piss(chat_id, title)`, `get_chat`, `ping` для P21), `features/stats.py: stats_answer(request, storage)`. `chat_id` — `INTEGER`, а не `TEXT` (ID Telegram — цілі числа). `title=None` не затирає збережену назву. Якщо чату ще немає в БД — `stats_answer` повертає `None` (бот мовчить, як у legacy).
 
 ### Фаза 2 — Telegram
 
