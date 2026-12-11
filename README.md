@@ -33,7 +33,8 @@
 
 «Слава Україні!» → «Героям Слава!», «україна» з малої літери, Вінниця, Херсон, Чорнобаївка, Шрек,
 «русский военный корабль», «путін», «да», «нет», «привет», «восьмибітний» тощо — 32 правила з
-[`src/petlyuryk/data/rules.yaml`](src/petlyuryk/data/rules.yaml).
+[`config/rules.yaml`](config/rules.yaml). Цей файл, як і виключення, кожен власник бота править у себе на
+сервері — див. «Свої жарти» нижче.
 
 ### Команди
 
@@ -96,6 +97,20 @@ docker compose up -d
 | `PETLYURYK_STATE_DIR` | `./state` | тека бази **на сервері** (лише для `docker compose`) |
 | `PETLYURYK_CONFIG_DIR` | `./config` | тека з `exceptions.txt` **на сервері** (лише для `docker compose`) |
 
+### Свої жарти
+
+Жарти на ключові слова лежать у [`config/rules.yaml`](config/rules.yaml): тригер (регулярний вираз),
+список відповідей і ймовірність. Приклад нового жарту й опис полів — на початку самого файлу.
+Як і виключення, файл правиться **на своєму сервері** (`<тека бота>/config/rules.yaml`), бот перечитує
+його приблизно раз на хвилину (`rules_reloaded count=…` у лозі). Якщо у файлі помилка, бот лишає попередні
+правила й пише причину в лог. Перевірити файл:
+
+```sh
+docker compose exec bot python -m petlyuryk.check_config
+# ✅ /app/config/rules.yaml: правил — 32
+# ✅ /app/config/exceptions.txt: слів-виключень — 7
+```
+
 ### Словник виключень
 
 Слова, на які бот не реагує ніколи: імена, мемні вирази вашої групи, суржик, який у вас вважається нормою.
@@ -146,8 +161,11 @@ src/petlyuryk/
   handlers/           rules.py, russian.py, intents.py (команди), dunno.py
   features/           тривоги, курси, втрати, вік акаунта, «стата»
   lang/               детектор мови uk/ru
-  data/               rules.yaml, intents.yaml, responses.yaml, lexicon/ (вбудовані словники ru/uk)
-config/exceptions.txt слова-виключення власника бота (перечитуються під час роботи)
+  data/               intents.yaml, responses.yaml, lexicon/ (вбудовані словники ru/uk)
+  check_config.py     перевірка config/ (python -m petlyuryk.check_config)
+config/               файли власника бота, перечитуються під час роботи:
+  rules.yaml          жарти на ключові слова
+  exceptions.txt      слова-виключення детектора
   config.py storage.py http.py healthcheck.py
 tests/                pytest; tests/spec/ — специфікація зі старих тестів
 deploy/               update.sh, install-timer.sh (systemd), інструкція для сервера
@@ -155,7 +173,7 @@ docs/                 план модернізації, опис детекто
 legacy/               старий TypeScript-код (лише довідка)
 ```
 
-Нові жарти й тригери додаються в YAML без змін коду. План робіт і прийняті рішення —
+Нові жарти додаються в `config/rules.yaml` без змін коду; для нових правил варто додати приклади в `tests/spec/rules.yaml`. План робіт і прийняті рішення —
 [`docs/MODERNIZATION_PLAN.md`](docs/MODERNIZATION_PLAN.md); правила для AI-агентів — [`AGENTS.md`](AGENTS.md).
 
 ## Ліцензія

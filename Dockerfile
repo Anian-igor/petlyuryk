@@ -15,7 +15,7 @@ COPY --from=build /app/.venv /app/.venv
 COPY config /app/config
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
     PETLYURYK_DB_PATH=/data/petlyuryk.db PETLYURYK_HEARTBEAT_PATH=/tmp/heartbeat \
-    PETLYURYK_EXCEPTIONS_PATH=/app/config/exceptions.txt
+    PETLYURYK_EXCEPTIONS_PATH=/app/config/exceptions.txt PETLYURYK_RULES_PATH=/app/config/rules.yaml
 RUN useradd -r -u 10001 bot && mkdir /data && chown bot /data
 USER bot
 VOLUME /data

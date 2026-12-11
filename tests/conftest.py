@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import pytest
 
 from petlyuryk.pipeline import Request
+
+# Правила лежать у config/ поза пакетом; тести беруть файл з репозиторію незалежно від поточної теки.
+ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault("PETLYURYK_RULES_PATH", str(ROOT / "config" / "rules.yaml"))
 
 
 @pytest.fixture

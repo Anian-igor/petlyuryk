@@ -72,6 +72,9 @@ sudo ./deploy/install-timer.sh                              # перепише �
 - **Слова-виключення:** `sudo nano "$DIR/config/exceptions.txt"` — бот підхопить зміни протягом
   хвилини (у `docker compose logs bot` з'явиться `exceptions_reloaded`). Файл має бути читабельним для
   всіх (`chmod 644`), бо контейнер працює не від root.
+- **Свої жарти:** `sudo nano "$DIR/config/rules.yaml"` — так само підхоплюються за хвилину
+  (`rules_reloaded` у лозі); перевірка: `docker compose exec bot python -m petlyuryk.check_config`.
+  Якщо у файлі помилка, бот лишає попередні правила й пише причину в лог.
 - **Оновити зараз**, не чекаючи ночі: `sudo "$DIR/deploy/update.sh"`.
 - **Журнал оновлень:** `journalctl -u petlyuryk-update.service`.
 - **Відкат** робиться сам: якщо новий контейнер за 3 хв не став healthy, скрипт повертає попередній

@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from petlyuryk.resources import load_resources
+from petlyuryk.resources import load_resources, load_rules
 
 SPEC = Path(__file__).parent / "spec"
 
@@ -24,7 +24,7 @@ def test_spec_is_well_formed(name: str) -> None:
 
 
 def test_rules_spec_refers_to_existing_rules() -> None:
-    known = {r.intent for r in load_resources().rules}
+    known = {r.intent for r in load_rules()}
     cases = _load("rules.yaml")
     assert len(cases) >= 117  # 117 зі старих тестів + нові правила власника
     for case in cases:

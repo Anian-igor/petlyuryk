@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     ru_require_marker: bool = True
     # Слова, на які бот не реагує ніколи. Файл перечитується під час роботи (раз на хвилину).
     exceptions_path: Path = Path("config/exceptions.txt")
+    # Жарти на ключові слова (regexp-правила). Теж перечитуються під час роботи.
+    rules_path: Path = Path("config/rules.yaml")
 
     # Реакція на російську:
     ru_reply_probability: float = Field(default=1.0, ge=0.0, le=1.0)

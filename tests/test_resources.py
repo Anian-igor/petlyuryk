@@ -7,7 +7,15 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from petlyuryk.resources import Intent, Resources, Rule, Trigger, load_resources
+from petlyuryk.resources import (
+    Intent,
+    Resources,
+    Rule,
+    Trigger,
+    load_resources,
+    load_rules,
+    rule_responses,
+)
 
 LEGACY = Path(__file__).resolve().parents[1] / "legacy" / "src" / "data"
 needs_legacy = pytest.mark.skipif(not LEGACY.exists(), reason="legacy/ видалено після завершення міграції")
@@ -25,13 +33,13 @@ def res() -> Resources:
 
 
 def test_counts(res: Resources) -> None:
-    assert len(res.rules) == 32  # 32 у старому коді, два kherson злито (31) + anatoliy від власника
+    assert len(load_rules()) == 32  # 32 у старому коді, два kherson злито (31) + anatoliy від власника
     assert len(res.intents) == 35
     assert {i.domain for i in res.intents} == {"core", "chatter", "love", "age", "alert", "market", "warship"}
 
 
 def test_rule_order_is_preserved(res: Resources) -> None:
-    ids = [r.intent for r in res.rules]
+    ids = [r.intent for r in load_rules()]
     assert ids[0] == "glory.capitalize"
     assert ids.index("russophobia.short") < ids.index("russophobia.long")
     assert ids.index("putin.short") < ids.index("putin.long")
@@ -39,8 +47,8 @@ def test_rule_order_is_preserved(res: Resources) -> None:
 
 
 def test_every_rule_has_responses(res: Resources) -> None:
-    for rule in res.rules:
-        assert res.rule_responses(rule), rule.intent
+    for rule in load_rules():
+        assert rule_responses(rule, res.pools), rule.intent
 
 
 def test_every_intent_is_answerable(res: Resources) -> None:
@@ -92,7 +100,7 @@ def test_legacy_regexp_rule_ids_are_all_present(res: Resources) -> None:
     source = (LEGACY.parent / "regexp" / "index.ts").read_text(encoding="utf-8")
     legacy_ids = set(re.findall(r"intent: '([^']+)'", source))
     owner_added = {"anatoliy"}  # правила, які власник додав після міграції
-    assert legacy_ids == {r.intent for r in res.rules} - owner_added
+    assert legacy_ids == {r.intent for r in load_rules()} - owner_added
 
 
 @needs_legacy
@@ -117,8 +125,7 @@ def test_invalid_data_is_rejected() -> None:
     with pytest.raises(ValidationError):
         Resources(
             pools={},
-            rules=[Rule(intent="x", triggers=[Trigger(match="full", pattern="x")], responses_pool="немає")],
             entities={},
             dunno={"utterances": ["a"]},  # type: ignore[arg-type]
-            intents=[],
+            intents=[Intent(id="x", domain="d", utterances=["a"], answer_pools=["немає"])],
         )

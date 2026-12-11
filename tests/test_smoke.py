@@ -21,6 +21,7 @@ MODULES = [
     "petlyuryk.features.warship",
     "petlyuryk.features.age",
     "petlyuryk.features.stats",
+    "petlyuryk.check_config",
 ]
 
 

@@ -32,7 +32,7 @@ from petlyuryk.lang import Detector, Lexicon, default_scorer
 from petlyuryk.lang.lexicon import ExceptionsFile
 from petlyuryk.logging import log_event
 from petlyuryk.pipeline import Pipeline, ReplyTo, Request
-from petlyuryk.resources import Resources, load_resources
+from petlyuryk.resources import Resources, RulesFile, load_resources
 from petlyuryk.storage import Storage
 
 logger = logging.getLogger(__name__)
@@ -122,10 +122,11 @@ def build_pipeline(
     http: HttpClient,
     detector: LanguageDetector,
     resources: Resources | None = None,
+    rules_handler: RulesHandler | None = None,
 ) -> Pipeline:
     res = resources or load_resources()
     pipeline = Pipeline()
-    pipeline.add(RulesHandler(res), name="rules")
+    pipeline.add(rules_handler or RulesHandler(pools=res.pools), name="rules")
     pipeline.add(
         RussianHandler(
             detector,
@@ -170,6 +171,24 @@ async def watch_exceptions(
         if words is not None:
             detector.lexicon = base.with_exceptions(words)
             log_event(logger, logging.INFO, "exceptions_reloaded", count=len(words))
+
+
+async def watch_rules(
+    handler: RulesHandler, rules: RulesFile, interval: float = EXCEPTIONS_RELOAD_INTERVAL
+) -> None:
+    """Раз на ``interval`` секунд перечитати config/rules.yaml; коректні зміни — одразу в роботу."""
+    while True:
+        await asyncio.sleep(interval)
+        try:
+            new_rules = await asyncio.to_thread(rules.reload_if_changed)
+        except Exception:
+            logger.exception("rules reload failed")
+            continue
+        if new_rules is not None:
+            handler.set_rules(new_rules)
+            log_event(logger, logging.INFO, "rules_reloaded", count=len(new_rules))
+        elif rules.error:
+            log_event(logger, logging.DEBUG, "rules_unchanged_with_error", error=rules.error)
 
 
 class BotLogic:
@@ -318,6 +337,9 @@ async def run_bot(settings: Settings) -> None:
         log_event(
             logger, logging.INFO, "exceptions", path=settings.exceptions_path, count=len(exceptions.words)
         )
+        rules_file = RulesFile(settings.rules_path, resources.pools)
+        rules_handler = RulesHandler(rules_file.rules, resources.pools)
+        log_event(logger, logging.INFO, "rules", path=settings.rules_path, count=len(rules_file.rules))
         try:
             me_user = await bot.get_me()
         except TelegramUnauthorizedError:
@@ -325,7 +347,12 @@ async def run_bot(settings: Settings) -> None:
             raise SystemExit(1) from None
         me = BotIdentity(id=me_user.id, username=me_user.username or "")
         pipeline = build_pipeline(
-            settings=settings, storage=storage, http=http, detector=detector, resources=resources
+            settings=settings,
+            storage=storage,
+            http=http,
+            detector=detector,
+            resources=resources,
+            rules_handler=rules_handler,
         )
         logic = BotLogic(
             me=me,
@@ -340,6 +367,7 @@ async def run_bot(settings: Settings) -> None:
         background = [
             asyncio.create_task(heartbeat_loop(heartbeat_path(), storage.ping), name="heartbeat"),
             asyncio.create_task(watch_exceptions(detector, base_lexicon, exceptions), name="exceptions"),
+            asyncio.create_task(watch_rules(rules_handler, rules_file), name="rules"),
         ]
         log_event(logger, logging.INFO, "ready", bot=me.username, handlers=",".join(pipeline.names))
         await dispatcher.start_polling(bot, allowed_updates=ALLOWED_UPDATES, close_bot_session=False)
