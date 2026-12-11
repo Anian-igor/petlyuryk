@@ -23,6 +23,7 @@ dev = [
     "mypy>=1.13",
     "types-PyYAML",
     "types-regex>=2026.12.8.20261209",
+    "respx>=0.23.1",
 ]
 
 [build-system]
