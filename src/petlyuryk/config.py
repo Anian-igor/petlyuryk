@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     ru_min_confidence: float = Field(default=0.85, ge=0.0, le=1.0)
     ru_single_word_min_confidence: float = Field(default=0.9, ge=0.0, le=1.0)
     uk_min_share: float = Field(default=0.85, ge=0.0, le=1.0)
+    # Реагувати лише тоді, коли в повідомленні є хоча б одне явно російське слово (рішення власника
+    # 2026-12-11: без цього lingua давала хибні спрацювання на українських фразах).
+    ru_require_marker: bool = True
 
     # Реакція на російську:
     ru_reply_probability: float = Field(default=1.0, ge=0.0, le=1.0)
@@ -39,4 +42,5 @@ class Settings(BaseSettings):
             uk_min_share=self.uk_min_share,
             ru_min_confidence=self.ru_min_confidence,
             ru_single_word_min_confidence=self.ru_single_word_min_confidence,
+            require_ru_marker=self.ru_require_marker,
         )

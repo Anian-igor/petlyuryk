@@ -4,7 +4,8 @@ import pytest
 
 from petlyuryk.lang import Detector, DetectorConfig, Lexicon, StaticScorer, label_token, tokenize
 
-LEX = Lexicon.default()
+# Без exceptions.txt: його веде власник, і тести не мають від нього залежати.
+LEX = Lexicon.default().without_exceptions()
 
 
 @pytest.fixture
@@ -223,3 +224,17 @@ def test_detection_explains_itself(detector: Detector) -> None:
 )
 def test_laughs_and_repeats_are_not_russian(text: str) -> None:
     assert Detector().detect(text).lang != "RU"
+
+
+def test_require_ru_marker_blocks_scorer_only_ru() -> None:
+    lenient = Detector(lexicon=LEX, scorer=StaticScorer(0.99))
+    strict = Detector(lexicon=LEX, scorer=StaticScorer(0.99), config=DetectorConfig(require_ru_marker=True))
+    for text in ["мовчить ющенко", "Красиво поют", "Давай завтра в кино"]:
+        assert lenient.detect(text).lang == "RU"
+        assert strict.detect(text).lang == "UNKNOWN"
+    # явні маркери працюють як і раніше
+    assert strict.detect("Что ты вообще несёшь?").lang == "RU"
+    assert strict.detect("тогда").lang == "RU"
+    # українська за оцінювачем лишається українською
+    uk = Detector(lexicon=LEX, scorer=StaticScorer(0.01), config=DetectorConfig(require_ru_marker=True))
+    assert uk.detect("мовчить ющенко").lang == "UK"

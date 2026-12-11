@@ -61,6 +61,10 @@ class Lexicon:
 
         return cls(ru=read("ru_words.txt"), uk=read("uk_words.txt"), exceptions=read("exceptions.txt"))
 
+    def without_exceptions(self) -> Lexicon:
+        """Той самий словник без виключень власника — для тестів, які не мають залежати від exceptions.txt."""
+        return Lexicon(ru=self.ru, uk=self.uk, exceptions=frozenset())
+
     def with_exceptions(self, extra: frozenset[str] | set[str]) -> Lexicon:
         return Lexicon(
             ru=self.ru, uk=self.uk, exceptions=self.exceptions | {normalize_word(w) for w in extra}

@@ -28,6 +28,8 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.log_level == "INFO"
     assert s.alerts_url == "https://vadimklimenko.com/map/statuses.json"
     assert (s.ru_min_confidence, s.ru_single_word_min_confidence, s.uk_min_share) == (0.85, 0.9, 0.85)
+    assert s.ru_require_marker is True
+    assert s.detector_config().require_ru_marker is True
     assert (s.ru_reply_probability, s.ru_cooldown_seconds) == (1.0, 120)
 
 

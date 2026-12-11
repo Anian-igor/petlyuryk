@@ -52,6 +52,12 @@ class DetectorConfig:
     """Текст, у якому менше кириличних літер, ніколи не RU."""
     ignore_quotes: bool = True
     """Не рахувати цитати, якщо поза лапками є українські слова."""
+    require_ru_marker: bool = False
+    """Не повертати RU лише за оцінкою lingua: потрібне хоча б одне явно російське слово.
+
+    На експорті реальної групи (2026-12-11) серед повідомлень без російських маркерів було багато
+    українських, яких lingua впевнено вважала російськими. Ціна — коротка російська без маркерів
+    («Да я шучу») стає UNKNOWN."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -277,6 +283,8 @@ class Detector:
             return result("UNKNOWN", 0.0, f"{what}, закоротке для оцінювача")
         p = self.scorer.ru_probability(text)
         if p >= threshold:
+            if self.config.require_ru_marker:
+                return result("UNKNOWN", p, f"{what}: оцінювач ru={p:.2f}, але без явно російських слів")
             return result("RU", p, f"{what}: оцінювач ru={p:.2f}")
         if p <= 1 - threshold:
             return result("UK", 1 - p, f"{what}: оцінювач ru={p:.2f}")
