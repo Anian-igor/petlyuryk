@@ -119,7 +119,7 @@ P50+ — лише після P41 і окремого рішення власни
 
 ### Фаза 0 — Каркас і дані
 
-#### P01 · Новий каркас проєкту (S)
+#### P01 · Новий каркас проєкту (S) — ✅ зроблено
 - ⚠️ Частина каркаса вже є (зроблено разом із P13): `pyproject.toml`, `src/petlyuryk/`, `tests/lang/`, `scripts/eval_lang.py`, `docs/`, `AGENTS.md`, Python-рядки в `.gitignore`. **Не видаляй і не перезаписуй їх**, лише доповнюй.
 - **Кроки:**
   1. Гілка `v4` від `neural`. Перенести старий код у `legacy/` (`git mv`): `src/*.ts`, `src/data/`, `src/neural/`, `src/regexp/`, `src/rest/`, `src/store/`, `public/`, `package.json`, `package-lock.json`, `tsconfig.json`, `Dockerfile`, `docker-compose.yml`, `.eslintrc`, `.editorconfig`, `.dockerignore`, `.husky/`, `README.rst`. **`src/petlyuryk/` не чіпати.**

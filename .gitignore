@@ -31,3 +31,4 @@ __pycache__/
 .mypy_cache/
 /state/
 tests/lang/private/
+_to_delete/
