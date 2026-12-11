@@ -871,6 +871,8 @@ intents:
   - де небезпечно
   - де вибухи
   - де сирена
+  - тривога
+  - чи є тривога
   handler: alert_all
 - id: alert.rate
   domain: alert

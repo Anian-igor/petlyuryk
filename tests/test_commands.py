@@ -231,3 +231,17 @@ async def test_dunno_needs_reply_to_bot(make_request: Callable[..., Request]) ->
     h = DunnoHandler(choice_fn=first)
     assert await h(make_request(text="гмм")) is None
     assert await h(make_request(text="гмм", reply_to=reply(to_bot=False, text="Привіт."))) is None
+
+
+async def test_alert_for_region(handler: IntentsHandler, make_request: Callable[..., Request]) -> None:
+    payload = {
+        "states": {"м. Київ": {"enabled": True, "districts": {}}, "Львівська область": {"enabled": False}}
+    }
+    with respx.mock:
+        respx.get("https://alerts.test/s.json").respond(json=payload)
+        kyiv = await handler(make_request(text="Петлюрику, тривога Київ"))
+        lviv = await handler(make_request(text="Петлюрику, чи є тривога у Львові?"))
+        everything = await handler(make_request(text="Петлюрику, де тривога?"))
+    assert kyiv is not None and (kyiv.intent, kyiv.text) == ("intent.alert.all", "🔴 Київ — тривога!")
+    assert lviv is not None and lviv.text == "🟢 Львівська область — тривоги немає."
+    assert everything is not None and everything.text.endswith("м. Київ")

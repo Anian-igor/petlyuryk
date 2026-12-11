@@ -105,7 +105,7 @@ async def test_alert_all(http: HttpClient) -> None:
     with respx.mock:
         respx.get(ALERTS_URL).respond(json=alerts(["Луганська область", "Кам'янець & Co"]))
         text = await alert_all(http, ALERTS_URL)
-    assert text == "<b>СИРЕНИ ЛУНАЮТЬ В НАСТУПНИХ РЕГІОНАХ</b>\n\nЛуганська область\nКамянець &amp; Co"
+    assert text == "<b>СИРЕНИ ЛУНАЮТЬ В НАСТУПНИХ РЕГІОНАХ</b>\n\nЛуганська область\nКам'янець &amp; Co"
 
 
 async def test_alert_all_calm(http: HttpClient) -> None:

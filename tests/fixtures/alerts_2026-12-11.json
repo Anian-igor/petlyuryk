@@ -1,0 +1,1128 @@
+{
+ "version": 10,
+ "info": "Please contact mail@vadimklimenko.com if you have any questions.",
+ "states": {
+  "АР Крим": {
+   "enabled": true,
+   "type:": "state",
+   "districts": {},
+   "enabled_at": "2022-12-10T22:22:00+00:00",
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Севастополь": {
+   "enabled": true,
+   "type:": "state",
+   "districts": {},
+   "enabled_at": "2022-12-10T22:22:00+00:00",
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Вінницька область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Вінницький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Могилів-Подільський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Жмеринський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Гайсинський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Тульчинський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Хмільницький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Волинська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Луцький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Ковельський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Володимирський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Камінь-Каширський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Дніпропетровська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Криворізький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Павлоградський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Кам'янський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Синельниківський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T05:50:25.536Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Самарівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Дніпровський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Нікопольський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T13:08:53.384Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Донецька область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Покровський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T05:29:34.686Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Краматорський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T05:29:34.661Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Бахмутський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T05:29:34.812Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Волноваський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T05:29:34.470Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Маріупольський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T05:29:34.482Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Донецький район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T05:29:34.533Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Кальміуський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T05:29:34.716Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Горлівський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T05:29:34.585Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Житомирська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Бердичівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Житомирський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Звягельський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Коростенський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Закарпатська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Ужгородський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Берегівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Тячівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Хустський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Рахівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Мукачівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Запорізька область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Бердянський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T12:48:48.420Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Запорізький район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T12:48:48.405Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Пологівський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T12:48:48.544Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Василівський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T12:48:49.534Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Мелітопольський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T12:48:49.405Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Івано-Франківська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Верховинський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Івано-Франківський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Калуський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Надвірнянський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Коломийський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Косівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Київська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Броварський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:47:52.334Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Фастівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Бучанський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Білоцерківський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Обухівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Бориспільський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:47:59.877Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Вишгородський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Кіровоградська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Кропивницький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Голованівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Олександрійський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Новоукраїнський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Луганська область": {
+   "enabled": true,
+   "type:": "state",
+   "districts": {
+    "Старобільський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Сватівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Сіверськодонецький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Щастинський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Луганський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Ровеньківський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Алчевський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Довжанський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": "2022-04-04T16:45:39+00:00",
+   "disabled_at": null,
+   "alert_level": "red"
+  },
+  "Львівська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Шептицький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Львівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Самбірський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Дрогобицький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Золочівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Стрийський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Яворівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Миколаївська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Первомайський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Баштанський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Миколаївський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Вознесенський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Одеська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Одеський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Подільський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Березівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Болградський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Білгород-Дністровський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Роздільнянський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Ізмаїльський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Полтавська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Полтавський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Миргородський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:30:46.327Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Кременчуцький район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:47:40.967Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Лубенський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:30:38.065Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Рівненська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Вараський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Рівненський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Сарненський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Дубенський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Сумська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Роменський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:22:31.856Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Сумський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:11:00.214Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Шосткинський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Охтирський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Конотопський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:19:36.040Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Тернопільська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Тернопільський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Чортківський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Кременецький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Харківська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Ізюмський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T13:25:16.306Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Харківський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T11:24:21.867Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Лозівський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T13:34:41.835Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Богодухівський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T12:56:45.962Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Куп'янський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T12:53:56.438Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Чугуївський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T13:10:16.894Z",
+     "disabled_at": null,
+     "alert_level": "red"
+    },
+    "Берестинський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Херсонська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Каховський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Бериславський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Скадовський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Херсонський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Генічеський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Хмельницька область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Хмельницький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Шепетівський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Кам'янець-Подільський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Черкаська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Уманський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Черкаський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Звенигородський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Золотоніський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:45:41.645Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Чернівецька область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Вижницький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Чернівецький район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Дністровський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "Чернігівська область": {
+   "enabled": false,
+   "type:": "state",
+   "districts": {
+    "Ніжинський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:34:46.131Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Чернігівський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:18:26.873Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Прилуцький район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:30:50.657Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    },
+    "Новгород-Сіверський район": {
+     "enabled": false,
+     "type": "district",
+     "enabled_at": null,
+     "disabled_at": null,
+     "alert_level": null
+    },
+    "Корюківський район": {
+     "enabled": true,
+     "type": "district",
+     "enabled_at": "2026-12-11T14:18:32.055Z",
+     "disabled_at": null,
+     "alert_level": "yellow"
+    }
+   },
+   "enabled_at": null,
+   "disabled_at": null,
+   "alert_level": null
+  },
+  "м. Київ": {
+   "enabled": true,
+   "type:": "state",
+   "districts": {},
+   "enabled_at": "2026-12-11T14:58:38.711Z",
+   "disabled_at": null,
+   "alert_level": "yellow"
+  }
+ }
+}

@@ -48,7 +48,7 @@ _ADDRESS = frozenset({"петлюрик", "петлюрику"})
 # Службові слова не зменшують precision: «петлюрику, на що ти здатен?» ≈ «здатен».
 _FILLER = frozenset(
     "ти я а і й та на що шо це же як там по мене тебе мені тобі ну от так вже ще але бо скажи кажу зараз "
-    "господи сука котик будь ласка".split()
+    "господи сука котик будь ласка в у з із до".split()
 )
 CURRENCY_PLACEHOLDER = "@currency"
 
@@ -248,7 +248,7 @@ class IntentsHandler:
             case "age":
                 return age_answer(request), own
             case "alert_all":
-                return await alert_all(self._http, self._alerts_url), own
+                return await alert_all(self._http, self._alerts_url, request.text), own
             case "alert_rate":
                 return await alert_rate(self._http, self._alerts_url), own
             case "market_all":
