@@ -26,7 +26,7 @@ def test_spec_is_well_formed(name: str) -> None:
 def test_rules_spec_refers_to_existing_rules() -> None:
     known = {r.intent for r in load_resources().rules}
     cases = _load("rules.yaml")
-    assert len(cases) == 117
+    assert len(cases) >= 117  # 117 зі старих тестів + нові правила власника
     for case in cases:
         assert (case.get("expect_intent") or case.get("not_intent")) in known, case
 

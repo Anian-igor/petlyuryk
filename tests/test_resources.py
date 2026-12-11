@@ -25,7 +25,7 @@ def res() -> Resources:
 
 
 def test_counts(res: Resources) -> None:
-    assert len(res.rules) == 31  # 32 у старому коді, два kherson злито
+    assert len(res.rules) == 32  # 32 у старому коді, два kherson злито (31) + anatoliy від власника
     assert len(res.intents) == 35
     assert {i.domain for i in res.intents} == {"core", "chatter", "love", "age", "alert", "market", "warship"}
 
@@ -91,7 +91,8 @@ def test_entities_and_dunno_match_legacy(res: Resources) -> None:
 def test_legacy_regexp_rule_ids_are_all_present(res: Resources) -> None:
     source = (LEGACY.parent / "regexp" / "index.ts").read_text(encoding="utf-8")
     legacy_ids = set(re.findall(r"intent: '([^']+)'", source))
-    assert legacy_ids == {r.intent for r in res.rules}
+    owner_added = {"anatoliy"}  # правила, які власник додав після міграції
+    assert legacy_ids == {r.intent for r in res.rules} - owner_added
 
 
 @needs_legacy

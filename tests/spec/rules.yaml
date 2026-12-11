@@ -178,3 +178,20 @@
 - { text: "Прівєт", expect_intent: joke.privet }
 - { text: "Привєт", expect_intent: joke.privet }
 - { text: "Привіт", not_intent: joke.privet }
+
+# anatoliy (додано власником 2026-12-11, немає в legacy)
+- { text: "восьмибітний", expect_intent: anatoliy }
+- { text: "Восьмибітний", expect_intent: anatoliy }
+- { text: "О, знову наш восьмибітний друг прийшов", expect_intent: anatoliy }
+- { text: "дякую восьмибітному", expect_intent: anatoliy }
+- { text: "у восьмибітного сьогодні настрій", expect_intent: anatoliy }
+- { text: "восьмибітна графіка", expect_intent: anatoliy }
+- { text: "де наші восьмибітні?", expect_intent: anatoliy }
+- { text: "це 8-бітний звук", expect_intent: anatoliy }
+- { text: "8 бітний", expect_intent: anatoliy }
+- { text: "8бітний", expect_intent: anatoliy }
+- { text: "восьмибитный", expect_intent: anatoliy }
+- { text: "Восьмибітка!", expect_intent: anatoliy }
+- { text: "бітний", not_intent: anatoliy }
+- { text: "28 бітний", not_intent: anatoliy }
+- { text: "восьмиповерховий", not_intent: anatoliy }

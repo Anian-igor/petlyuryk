@@ -31,7 +31,7 @@ def test_spec_case(handler: RulesHandler, case: dict[str, str]) -> None:
 
 
 def test_spec_is_complete() -> None:
-    assert len(SPEC) == 117
+    assert len(SPEC) >= 117  # 117 зі старих тестів + нові правила власника
 
 
 async def test_handler_builds_response(handler: RulesHandler, make_request: Callable[..., Request]) -> None:
