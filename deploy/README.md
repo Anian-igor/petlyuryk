@@ -37,6 +37,10 @@
 
 ## Щоденна робота
 
+- **Слова-виключення:** `sudo nano /opt/petlyuryk/config/exceptions.txt` — бот підхопить зміни
+  протягом хвилини (у `docker compose logs bot` з'явиться `exceptions_reloaded`). Файл має бути
+  читабельним для всіх (`chmod 644`), бо контейнер працює не від root.
+
 - **Оновити зараз**, не чекаючи ночі: `sudo /opt/petlyuryk/deploy/update.sh`.
 - **Журнал оновлень:** `journalctl -u petlyuryk-update.service`.
 - **Відкат** робиться сам: якщо новий контейнер за 3 хв не став healthy, скрипт повертає попередній

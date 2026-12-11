@@ -28,7 +28,8 @@ from petlyuryk.handlers.rules import RulesHandler
 from petlyuryk.handlers.russian import LanguageDetector, RussianHandler
 from petlyuryk.healthcheck import heartbeat_loop, heartbeat_path
 from petlyuryk.http import HttpClient
-from petlyuryk.lang import Detector, default_scorer
+from petlyuryk.lang import Detector, Lexicon, default_scorer
+from petlyuryk.lang.lexicon import ExceptionsFile
 from petlyuryk.logging import log_event
 from petlyuryk.pipeline import Pipeline, ReplyTo, Request
 from petlyuryk.resources import Resources, load_resources
@@ -147,6 +148,28 @@ def build_pipeline(
     )
     pipeline.add(DunnoHandler(res), name="dunno")
     return pipeline
+
+
+EXCEPTIONS_RELOAD_INTERVAL = 60.0
+
+
+async def watch_exceptions(
+    detector: Detector,
+    base: Lexicon,
+    exceptions: ExceptionsFile,
+    interval: float = EXCEPTIONS_RELOAD_INTERVAL,
+) -> None:
+    """Раз на ``interval`` секунд перечитати файл виключень і, якщо він змінився, підмінити словник."""
+    while True:
+        await asyncio.sleep(interval)
+        try:
+            words = await asyncio.to_thread(exceptions.reload_if_changed)
+        except Exception:
+            logger.exception("exceptions reload failed")
+            continue
+        if words is not None:
+            detector.lexicon = base.with_exceptions(words)
+            log_event(logger, logging.INFO, "exceptions_reloaded", count=len(words))
 
 
 class BotLogic:
@@ -282,10 +305,19 @@ async def run_bot(settings: Settings) -> None:
     )
     http = HttpClient()
     storage = Storage(settings.db_path)
-    heartbeat: asyncio.Task[None] | None = None
+    background: list[asyncio.Task[None]] = []
     try:
         await storage.open()
-        detector = Detector(config=settings.detector_config(), scorer=await asyncio.to_thread(default_scorer))
+        base_lexicon = Lexicon.default()
+        exceptions = ExceptionsFile(settings.exceptions_path)
+        detector = Detector(
+            lexicon=base_lexicon.with_exceptions(exceptions.words),
+            config=settings.detector_config(),
+            scorer=await asyncio.to_thread(default_scorer),
+        )
+        log_event(
+            logger, logging.INFO, "exceptions", path=settings.exceptions_path, count=len(exceptions.words)
+        )
         try:
             me_user = await bot.get_me()
         except TelegramUnauthorizedError:
@@ -305,13 +337,16 @@ async def run_bot(settings: Settings) -> None:
         dispatcher = Dispatcher()
         dispatcher.include_router(build_router(logic, telegram_sender(bot)))
         await bot.delete_webhook(drop_pending_updates=True)
-        heartbeat = asyncio.create_task(heartbeat_loop(heartbeat_path(), storage.ping), name="heartbeat")
+        background = [
+            asyncio.create_task(heartbeat_loop(heartbeat_path(), storage.ping), name="heartbeat"),
+            asyncio.create_task(watch_exceptions(detector, base_lexicon, exceptions), name="exceptions"),
+        ]
         log_event(logger, logging.INFO, "ready", bot=me.username, handlers=",".join(pipeline.names))
         await dispatcher.start_polling(bot, allowed_updates=ALLOWED_UPDATES, close_bot_session=False)
     finally:
         log_event(logger, logging.INFO, "shutdown")
-        if heartbeat is not None:
-            heartbeat.cancel()
+        for task in background:
+            task.cancel()
         await http.aclose()
         await storage.close()
         await bot.session.close()

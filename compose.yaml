@@ -14,6 +14,9 @@ services:
     volumes:
       # не ./data — там лежать дані старого Redis
       - ./state:/data
+      # виключення детектора: правите config/exceptions.txt на сервері — бот підхоплює за ~1 хв.
+      # Монтується тека, а не файл: інакше редактор, що зберігає через заміну файлу, «відірве» його.
+      - ./config:/app/config:ro
     stop_grace_period: 30s
     logging:
       driver: json-file

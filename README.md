@@ -96,9 +96,13 @@ docker compose up -d
 ### Словник виключень
 
 Слова, на які бот не реагує ніколи: імена, мемні вирази вашої групи, суржик, який у вас вважається нормою.
-Файл [`src/petlyuryk/data/lexicon/exceptions.txt`](src/petlyuryk/data/lexicon/exceptions.txt), одне слово
-в рядку або кілька через кому. Словник вшитий в образ: змініть файл у репозиторії, запуште в `v4`, і бот
-підхопить зміни наступної ночі (або одразу — `sudo deploy/update.sh` на сервері).
+Файл [`config/exceptions.txt`](config/exceptions.txt), одне слово в рядку або кілька через кому.
+
+Кожен, хто запускає бота у себе, править **свій** файл на сервері (`/opt/petlyuryk/config/exceptions.txt`):
+тека `config/` підключена в контейнер, і бот перечитує файл приблизно раз на хвилину — без перезапуску й
+без перезбирання образу. У лозі з'явиться рядок `exceptions_reloaded count=…`. Файл у репозиторії — лише
+стартовий приклад; якщо ви правите його на сервері, а потім робите `git pull`, git може попросити
+спершу зберегти (`git stash`) або закомітити ваші зміни.
 
 Знайти кандидатів допоможе прогін експорту групи (Telegram Desktop → ⋮ → Export chat history, формат
 HTML або JSON, без медіа):
@@ -139,7 +143,8 @@ src/petlyuryk/
   handlers/           rules.py, russian.py, intents.py (команди), dunno.py
   features/           тривоги, курси, втрати, вік акаунта, «стата»
   lang/               детектор мови uk/ru
-  data/               rules.yaml, intents.yaml, responses.yaml, lexicon/
+  data/               rules.yaml, intents.yaml, responses.yaml, lexicon/ (вбудовані словники ru/uk)
+config/exceptions.txt слова-виключення власника бота (перечитуються під час роботи)
   config.py storage.py http.py healthcheck.py
 tests/                pytest; tests/spec/ — специфікація зі старих тестів
 deploy/               update.sh, systemd-таймер, інструкція для сервера

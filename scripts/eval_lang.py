@@ -24,8 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from petlyuryk.lang import Detector, DetectorConfig, default_scorer  # noqa: E402
+from petlyuryk.lang import Detector, DetectorConfig, Lexicon, default_scorer  # noqa: E402
 from petlyuryk.lang.evaluation import evaluate, export_review_csv, load_dataset  # noqa: E402
+from petlyuryk.lang.lexicon import ExceptionsFile  # noqa: E402
 
 
 class _TelegramHtml(HTMLParser):
@@ -106,6 +107,12 @@ def main() -> int:
     parser.add_argument("--csv", type=Path, help="записати CSV для перевірки міток")
     parser.add_argument("--private", type=Path, help="експорт чату Telegram Desktop (result.json)")
     parser.add_argument(
+        "--exceptions",
+        type=Path,
+        default=ROOT / "config/exceptions.txt",
+        help="файл виключень (за замовчуванням config/exceptions.txt, як у бота)",
+    )
+    parser.add_argument(
         "--allow-scorer-only",
         action="store_true",
         help="рахувати RU і без явно російських слів (як PETLYURYK_RU_REQUIRE_MARKER=false)",
@@ -114,7 +121,10 @@ def main() -> int:
 
     scorer = None if args.no_scorer else default_scorer()
     # За замовчуванням — як у бота (Settings.ru_require_marker = True).
-    detector = Detector(scorer=scorer, config=DetectorConfig(require_ru_marker=not args.allow_scorer_only))
+    lexicon = Lexicon.default().with_exceptions(ExceptionsFile(args.exceptions).words)
+    detector = Detector(
+        lexicon=lexicon, scorer=scorer, config=DetectorConfig(require_ru_marker=not args.allow_scorer_only)
+    )
     print(f"Оцінювач: {'lingua' if scorer else 'немає (лише правила)'}\n")
 
     if args.private:

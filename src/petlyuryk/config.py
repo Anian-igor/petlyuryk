@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     # Реагувати лише тоді, коли в повідомленні є хоча б одне явно російське слово (рішення власника
     # 2026-12-11: без цього lingua давала хибні спрацювання на українських фразах).
     ru_require_marker: bool = True
+    # Слова, на які бот не реагує ніколи. Файл перечитується під час роботи (раз на хвилину).
+    exceptions_path: Path = Path("config/exceptions.txt")
 
     # Реакція на російську:
     ru_reply_probability: float = Field(default=1.0, ge=0.0, le=1.0)
