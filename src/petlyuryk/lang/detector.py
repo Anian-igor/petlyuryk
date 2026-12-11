@@ -169,9 +169,23 @@ def _uk_signal(token: str, lexicon: Lexicon) -> str | None:
     return None
 
 
+_LAUGH = re.compile(r"[ахпеиіїоую]{4,}")
+
+
+def _is_interjection(token: str) -> bool:
+    """Сміх («ахахах», «хіхіхі») і розтягнуті вигуки («ооооо») — не мова, а звук."""
+    if len(token) < 4:
+        return False
+    if len(set(token)) <= 2:
+        return True
+    return _LAUGH.fullmatch(token) is not None and token.count("х") >= 2
+
+
 def label_token(token: str, lexicon: Lexicon) -> TokenInfo:
     if token in lexicon.exceptions:
         return TokenInfo(token, "exception", "виключення")
+    if _is_interjection(token):
+        return TokenInfo(token, "exception", "сміх/вигук")
     ru = _ru_signal(token, lexicon)
     uk = _uk_signal(token, lexicon)
     if ru and not uk:

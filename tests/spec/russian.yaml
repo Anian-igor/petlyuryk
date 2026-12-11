@@ -1,0 +1,60 @@
+# Російські фрази, на які бот має реагувати як на російську (P03; джерело — legacy/src/neural/index.test.ts).
+# expect: RU — детектор мови (P13) має повернути RU. Використовують тести P15.
+# Окремі російські лайливі слова без «ты» (insults/ru.json) не включено: самі по собі вони неоднозначні,
+# їх вирішує словник детектора (src/petlyuryk/data/lexicon).
+- { text: "ты", expect: RU }
+- { text: "всу", expect: RU }
+- { text: "что", expect: RU }
+- { text: "тот", expect: RU }
+- { text: "как", expect: RU }
+- { text: "кто", expect: RU }
+- { text: "они", expect: RU }
+- { text: "она", expect: RU }
+- { text: "еще", expect: RU }
+- { text: "ебут", expect: RU }
+- { text: "свой", expect: RU }
+- { text: "будет", expect: RU }
+- { text: "разве", expect: RU }
+- { text: "лично", expect: RU }
+- { text: "смешно", expect: RU }
+- { text: "человек", expect: RU }
+- { text: "только", expect: RU }
+- { text: "себя", expect: RU }
+- { text: "какой", expect: RU }
+- { text: "хохлов", expect: RU }
+- { text: "привет", expect: RU }
+- { text: "человек", expect: RU }
+- { text: "расскажи", expect: RU }
+- { text: "благодарю", expect: RU }
+- { text: "спасибо", expect: RU }
+- { text: "отвечал", expect: RU }
+- { text: "отвечаешь", expect: RU }
+- { text: "понятно", expect: RU }
+- { text: "его", expect: RU }
+- { text: "время", expect: RU }
+- { text: "россии", expect: RU }
+- { text: "россия", expect: RU }
+- { text: "россию", expect: RU }
+- { text: "украина", expect: RU }
+- { text: "русский", expect: RU }
+- { text: "челюсть", expect: RU }
+- { text: "путин", expect: RU }
+- { text: "отойдет", expect: RU }
+- { text: "закрепить", expect: RU }
+- { text: "давать", expect: RU }
+- { text: "тригернулся", expect: RU }
+- { text: "ЬІ", expect: RU }
+- { text: "ы", expect: RU }
+- { text: "ё", expect: RU }
+- { text: "ъ", expect: RU }
+- { text: "э", expect: RU }
+- { text: "ты быдло", expect: RU }
+- { text: "ты хуесос", expect: RU }
+- { text: "ты хуисос", expect: RU }
+- { text: "ты идиот", expect: RU }
+- { text: "ты пидор", expect: RU }
+- { text: "ты пидорас", expect: RU }
+- { text: "ты ебанько", expect: RU }
+- { text: "ты уебан", expect: RU }
+- { text: "ты ебан", expect: RU }
+- { text: "ты тварь", expect: RU }

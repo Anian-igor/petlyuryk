@@ -215,3 +215,11 @@ def test_detection_explains_itself(detector: Detector) -> None:
     assert det.ru_tokens == 1 and det.uk_tokens == 0
     assert "частка uk" in det.reason
     assert [t.text for t in det.tokens] == ["я", "тебя", "люблю"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["ахахахахах", "хахахахах", "хехе", "хіхіхіхіхіхіхі", "ахпхпхпхпхпх", "ОООООО", "АААААААААА", "ІІІІІІІ"],
+)
+def test_laughs_and_repeats_are_not_russian(text: str) -> None:
+    assert Detector().detect(text).lang != "RU"

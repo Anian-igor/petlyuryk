@@ -1,0 +1,587 @@
+# Специфікація інтентів. Перенесено з legacy/src/neural/index.test.ts (P03).
+# Використовується тестами P16: текст має зіставитися з інтентом expect_intent (id з data/intents.yaml).
+# Російські кейси — у russian.yaml. Кейси «має ігноруватися» — в ignored.yaml.
+
+# insult
+- { text: "ти лох", expect_intent: insult }
+- { text: "ти хуй", expect_intent: insult }
+- { text: "ти хуйло", expect_intent: insult }
+- { text: "ти блядь", expect_intent: insult }
+- { text: "ти соска", expect_intent: insult }
+- { text: "ти дурак", expect_intent: insult }
+- { text: "ти пісюн", expect_intent: insult }
+- { text: "ти мусор", expect_intent: insult }
+- { text: "ти піська", expect_intent: insult }
+- { text: "ти сміття", expect_intent: insult }
+- { text: "ти біомусор", expect_intent: insult }
+- { text: "ти біосміття", expect_intent: insult }
+- { text: "ти мінетчик", expect_intent: insult }
+- { text: "ти мінетник", expect_intent: insult }
+- { text: "ти всратиш", expect_intent: insult }
+- { text: "ти всратий", expect_intent: insult }
+- { text: "ти нікчема", expect_intent: insult }
+- { text: "ти бидло", expect_intent: insult }
+- { text: "ти хуєсос", expect_intent: insult }
+- { text: "ти хуїсос", expect_intent: insult }
+- { text: "ти хуйня", expect_intent: insult }
+- { text: "ти хуйло", expect_intent: insult }
+- { text: "ти хуйлан", expect_intent: insult }
+- { text: "ти дурний", expect_intent: insult }
+- { text: "ти дурник", expect_intent: insult }
+- { text: "ти гавно", expect_intent: insult }
+- { text: "ти гівно", expect_intent: insult }
+- { text: "ти гандон", expect_intent: insult }
+- { text: "ти гондон", expect_intent: insult }
+- { text: "ти ідіот", expect_intent: insult }
+- { text: "ти підор", expect_intent: insult }
+- { text: "ти підорас", expect_intent: insult }
+- { text: "ти пиздобол", expect_intent: insult }
+- { text: "ти мразь", expect_intent: insult }
+- { text: "ти мудак", expect_intent: insult }
+- { text: "ти мудило", expect_intent: insult }
+- { text: "ти палій трави", expect_intent: insult }
+- { text: "ти єбанько", expect_intent: insult }
+- { text: "ти їбанько", expect_intent: insult }
+- { text: "ти уїбан", expect_intent: insult }
+- { text: "ти єбан", expect_intent: insult }
+- { text: "ти креол", expect_intent: insult }
+- { text: "ти креон", expect_intent: insult }
+- { text: "ти пизда", expect_intent: insult }
+- { text: "ти пізда", expect_intent: insult }
+- { text: "ти кал", expect_intent: insult }
+- { text: "ти чмо", expect_intent: insult }
+- { text: "ти жопа", expect_intent: insult }
+- { text: "ти чмоня", expect_intent: insult }
+- { text: "ти жиза", expect_intent: insult }
+- { text: "ти четвер", expect_intent: insult }
+- { text: "ти курва", expect_intent: insult }
+- { text: "ти крінж", expect_intent: insult }
+- { text: "ти кринж", expect_intent: insult }
+- { text: "ти москаль", expect_intent: insult }
+- { text: "ти москалюка", expect_intent: insult }
+- { text: "ти тварюка", expect_intent: insult }
+- { text: "ти тупий", expect_intent: insult }
+- { text: "ти тупе", expect_intent: insult }
+- { text: "ти сука", expect_intent: insult }
+- { text: "ти порохобот", expect_intent: insult }
+- { text: "ти зелебот", expect_intent: insult }
+- { text: "лох", expect_intent: insult }
+- { text: "хуй", expect_intent: insult }
+- { text: "хуйло", expect_intent: insult }
+- { text: "блядь", expect_intent: insult }
+- { text: "соска", expect_intent: insult }
+- { text: "дурак", expect_intent: insult }
+- { text: "пісюн", expect_intent: insult }
+- { text: "мусор", expect_intent: insult }
+- { text: "піська", expect_intent: insult }
+- { text: "сміття", expect_intent: insult }
+- { text: "біомусор", expect_intent: insult }
+- { text: "біосміття", expect_intent: insult }
+- { text: "мінетчик", expect_intent: insult }
+- { text: "мінетник", expect_intent: insult }
+- { text: "всратиш", expect_intent: insult }
+- { text: "всратий", expect_intent: insult }
+- { text: "нікчема", expect_intent: insult }
+- { text: "бидло", expect_intent: insult }
+- { text: "хуєсос", expect_intent: insult }
+- { text: "хуїсос", expect_intent: insult }
+- { text: "хуйня", expect_intent: insult }
+- { text: "хуйло", expect_intent: insult }
+- { text: "хуйлан", expect_intent: insult }
+- { text: "дурний", expect_intent: insult }
+- { text: "дурник", expect_intent: insult }
+- { text: "гавно", expect_intent: insult }
+- { text: "гівно", expect_intent: insult }
+- { text: "гандон", expect_intent: insult }
+- { text: "гондон", expect_intent: insult }
+- { text: "ідіот", expect_intent: insult }
+- { text: "підор", expect_intent: insult }
+- { text: "підорас", expect_intent: insult }
+- { text: "пиздобол", expect_intent: insult }
+- { text: "мразь", expect_intent: insult }
+- { text: "мудак", expect_intent: insult }
+- { text: "мудило", expect_intent: insult }
+- { text: "палій трави", expect_intent: insult }
+- { text: "єбанько", expect_intent: insult }
+- { text: "їбанько", expect_intent: insult }
+- { text: "уїбан", expect_intent: insult }
+- { text: "єбан", expect_intent: insult }
+- { text: "креол", expect_intent: insult }
+- { text: "креон", expect_intent: insult }
+- { text: "пизда", expect_intent: insult }
+- { text: "пізда", expect_intent: insult }
+- { text: "кал", expect_intent: insult }
+- { text: "чмо", expect_intent: insult }
+- { text: "жопа", expect_intent: insult }
+- { text: "чмоня", expect_intent: insult }
+- { text: "жиза", expect_intent: insult }
+- { text: "четвер", expect_intent: insult }
+- { text: "курва", expect_intent: insult }
+- { text: "крінж", expect_intent: insult }
+- { text: "кринж", expect_intent: insult }
+- { text: "москаль", expect_intent: insult }
+- { text: "москалюка", expect_intent: insult }
+- { text: "тварюка", expect_intent: insult }
+- { text: "тупий", expect_intent: insult }
+- { text: "тупе", expect_intent: insult }
+- { text: "сука", expect_intent: insult }
+- { text: "порохобот", expect_intent: insult }
+- { text: "зелебот", expect_intent: insult }
+
+# praise
+- { text: "ти молодець", expect_intent: praise }
+- { text: "ти мололдчинка", expect_intent: praise }
+- { text: "ти харош", expect_intent: praise }
+- { text: "ти хорош", expect_intent: praise }
+- { text: "ти хороший", expect_intent: praise }
+- { text: "ти гарний", expect_intent: praise }
+- { text: "ти розумний", expect_intent: praise }
+- { text: "ти найкращий", expect_intent: praise }
+- { text: "ти козак", expect_intent: praise }
+- { text: "ти козацюра", expect_intent: praise }
+- { text: "ти крутий", expect_intent: praise }
+- { text: "ти вінничанин", expect_intent: praise }
+- { text: "ти вінницький", expect_intent: praise }
+- { text: "ти розумний", expect_intent: praise }
+- { text: "ти базовний", expect_intent: praise }
+- { text: "ти база", expect_intent: praise }
+- { text: "ти няша", expect_intent: praise }
+- { text: "ти няшка", expect_intent: praise }
+- { text: "ти сонце", expect_intent: praise }
+- { text: "ти сонечко", expect_intent: praise }
+- { text: "ти квіточка", expect_intent: praise }
+- { text: "ти сексуальний", expect_intent: praise }
+- { text: "ти сексі", expect_intent: praise }
+- { text: "ти зайчик", expect_intent: praise }
+- { text: "молодець", expect_intent: praise }
+- { text: "мололдчинка", expect_intent: praise }
+- { text: "харош", expect_intent: praise }
+- { text: "хорош", expect_intent: praise }
+- { text: "хороший", expect_intent: praise }
+- { text: "гарний", expect_intent: praise }
+- { text: "розумний", expect_intent: praise }
+- { text: "найкращий", expect_intent: praise }
+- { text: "козак", expect_intent: praise }
+- { text: "козацюра", expect_intent: praise }
+- { text: "крутий", expect_intent: praise }
+- { text: "вінничанин", expect_intent: praise }
+- { text: "вінницький", expect_intent: praise }
+- { text: "розумний", expect_intent: praise }
+- { text: "базовний", expect_intent: praise }
+- { text: "база", expect_intent: praise }
+- { text: "няша", expect_intent: praise }
+- { text: "няшка", expect_intent: praise }
+- { text: "сонце", expect_intent: praise }
+- { text: "сонечко", expect_intent: praise }
+- { text: "квіточка", expect_intent: praise }
+- { text: "сексуальний", expect_intent: praise }
+- { text: "сексі", expect_intent: praise }
+- { text: "зайчик", expect_intent: praise }
+
+# reaction.upvote
+- { text: "тут молодець", expect_intent: reaction.upvote }
+- { text: "тут мололдчинка", expect_intent: reaction.upvote }
+- { text: "тут харош", expect_intent: reaction.upvote }
+- { text: "тут хорош", expect_intent: reaction.upvote }
+- { text: "тут хороший", expect_intent: reaction.upvote }
+- { text: "тут гарний", expect_intent: reaction.upvote }
+- { text: "тут розумний", expect_intent: reaction.upvote }
+- { text: "тут найкращий", expect_intent: reaction.upvote }
+- { text: "тут козак", expect_intent: reaction.upvote }
+- { text: "тут козацюра", expect_intent: reaction.upvote }
+- { text: "тут крутий", expect_intent: reaction.upvote }
+- { text: "тут вінничанин", expect_intent: reaction.upvote }
+- { text: "тут вінницький", expect_intent: reaction.upvote }
+- { text: "тут розумний", expect_intent: reaction.upvote }
+- { text: "тут базовний", expect_intent: reaction.upvote }
+- { text: "тут база", expect_intent: reaction.upvote }
+- { text: "тут няша", expect_intent: reaction.upvote }
+- { text: "тут няшка", expect_intent: reaction.upvote }
+- { text: "тут сонце", expect_intent: reaction.upvote }
+- { text: "тут сонечко", expect_intent: reaction.upvote }
+- { text: "тут квіточка", expect_intent: reaction.upvote }
+- { text: "тут сексуальний", expect_intent: reaction.upvote }
+- { text: "тут сексі", expect_intent: reaction.upvote }
+- { text: "тут зайчик", expect_intent: reaction.upvote }
+
+# reaction.downvote
+- { text: "тут лох", expect_intent: reaction.downvote }
+- { text: "тут хуй", expect_intent: reaction.downvote }
+- { text: "тут хуйло", expect_intent: reaction.downvote }
+- { text: "тут блядь", expect_intent: reaction.downvote }
+- { text: "тут соска", expect_intent: reaction.downvote }
+- { text: "тут дурак", expect_intent: reaction.downvote }
+- { text: "тут пісюн", expect_intent: reaction.downvote }
+- { text: "тут мусор", expect_intent: reaction.downvote }
+- { text: "тут піська", expect_intent: reaction.downvote }
+- { text: "тут сміття", expect_intent: reaction.downvote }
+- { text: "тут біомусор", expect_intent: reaction.downvote }
+- { text: "тут біосміття", expect_intent: reaction.downvote }
+- { text: "тут мінетчик", expect_intent: reaction.downvote }
+- { text: "тут мінетник", expect_intent: reaction.downvote }
+- { text: "тут всратиш", expect_intent: reaction.downvote }
+- { text: "тут всратий", expect_intent: reaction.downvote }
+- { text: "тут нікчема", expect_intent: reaction.downvote }
+- { text: "тут бидло", expect_intent: reaction.downvote }
+- { text: "тут хуєсос", expect_intent: reaction.downvote }
+- { text: "тут хуїсос", expect_intent: reaction.downvote }
+- { text: "тут хуйня", expect_intent: reaction.downvote }
+- { text: "тут хуйло", expect_intent: reaction.downvote }
+- { text: "тут хуйлан", expect_intent: reaction.downvote }
+- { text: "тут дурний", expect_intent: reaction.downvote }
+- { text: "тут дурник", expect_intent: reaction.downvote }
+- { text: "тут гавно", expect_intent: reaction.downvote }
+- { text: "тут гівно", expect_intent: reaction.downvote }
+- { text: "тут гандон", expect_intent: reaction.downvote }
+- { text: "тут гондон", expect_intent: reaction.downvote }
+- { text: "тут ідіот", expect_intent: reaction.downvote }
+- { text: "тут підор", expect_intent: reaction.downvote }
+- { text: "тут підорас", expect_intent: reaction.downvote }
+- { text: "тут пиздобол", expect_intent: reaction.downvote }
+- { text: "тут мразь", expect_intent: reaction.downvote }
+- { text: "тут мудак", expect_intent: reaction.downvote }
+- { text: "тут мудило", expect_intent: reaction.downvote }
+- { text: "тут палій трави", expect_intent: reaction.downvote }
+- { text: "тут єбанько", expect_intent: reaction.downvote }
+- { text: "тут їбанько", expect_intent: reaction.downvote }
+- { text: "тут уїбан", expect_intent: reaction.downvote }
+- { text: "тут єбан", expect_intent: reaction.downvote }
+- { text: "тут креол", expect_intent: reaction.downvote }
+- { text: "тут креон", expect_intent: reaction.downvote }
+- { text: "тут пизда", expect_intent: reaction.downvote }
+- { text: "тут пізда", expect_intent: reaction.downvote }
+- { text: "тут кал", expect_intent: reaction.downvote }
+- { text: "тут чмо", expect_intent: reaction.downvote }
+- { text: "тут жопа", expect_intent: reaction.downvote }
+- { text: "тут чмоня", expect_intent: reaction.downvote }
+- { text: "тут жиза", expect_intent: reaction.downvote }
+- { text: "тут четвер", expect_intent: reaction.downvote }
+- { text: "тут курва", expect_intent: reaction.downvote }
+- { text: "тут крінж", expect_intent: reaction.downvote }
+- { text: "тут кринж", expect_intent: reaction.downvote }
+- { text: "тут москаль", expect_intent: reaction.downvote }
+- { text: "тут москалюка", expect_intent: reaction.downvote }
+- { text: "тут тварюка", expect_intent: reaction.downvote }
+- { text: "тут тупий", expect_intent: reaction.downvote }
+- { text: "тут тупе", expect_intent: reaction.downvote }
+- { text: "тут сука", expect_intent: reaction.downvote }
+- { text: "тут порохобот", expect_intent: reaction.downvote }
+- { text: "тут зелебот", expect_intent: reaction.downvote }
+
+# statistics
+- { text: "статистика", expect_intent: statistics }
+- { text: "стата", expect_intent: statistics }
+
+# chatter.hello
+- { text: "Вітаю, Петлюрику", expect_intent: chatter.hello }
+- { text: "Петлюрик, здоров", expect_intent: chatter.hello }
+- { text: "Привіт", expect_intent: chatter.hello }
+- { text: "Добрий ранок", expect_intent: chatter.hello }
+- { text: "Добрий вечір", expect_intent: chatter.hello }
+- { text: "Добрий день", expect_intent: chatter.hello }
+
+# chatter.bye
+- { text: "Бувай, Петлюрику", expect_intent: chatter.bye }
+- { text: "До побачення", expect_intent: chatter.bye }
+- { text: "Всього доброго", expect_intent: chatter.bye }
+- { text: "Надобраніч", expect_intent: chatter.bye }
+- { text: "Добраніч", expect_intent: chatter.bye }
+
+# chatter.howdy
+- { text: "чим займаєшся", expect_intent: chatter.howdy }
+- { text: "чим зараз займаєшся", expect_intent: chatter.howdy }
+- { text: "шо робиш", expect_intent: chatter.howdy }
+- { text: "що робиш", expect_intent: chatter.howdy }
+
+# chatter.thanks
+- { text: "Спасибі", expect_intent: chatter.thanks }
+- { text: "Дякую, котик", expect_intent: chatter.thanks }
+- { text: "Дякую за поміч", expect_intent: chatter.thanks }
+
+# chatter.right
+- { text: "ага", expect_intent: chatter.right }
+- { text: "згоден", expect_intent: chatter.right }
+- { text: "ти правий", expect_intent: chatter.right }
+- { text: "точно", expect_intent: chatter.right }
+
+# chatter.wrong
+- { text: "ти всрався", expect_intent: chatter.wrong }
+- { text: "ти обісрався", expect_intent: chatter.wrong }
+- { text: "ти помилився кажу", expect_intent: chatter.wrong }
+- { text: "ти неправий", expect_intent: chatter.wrong }
+
+# chatter.who.you
+- { text: "ти бот?", expect_intent: chatter.who.you }
+- { text: "хто ти такий?", expect_intent: chatter.who.you }
+- { text: "ти хто?", expect_intent: chatter.who.you }
+- { text: "хто ти?", expect_intent: chatter.who.you }
+
+# chatter.who.me
+- { text: "я хто?", expect_intent: chatter.who.me }
+- { text: "хто я?", expect_intent: chatter.who.me }
+
+# chatter.who.creator
+- { text: "хто тебе написав", expect_intent: chatter.who.creator }
+- { text: "хто тебе розробив", expect_intent: chatter.who.creator }
+- { text: "хто тебе створив", expect_intent: chatter.who.creator }
+- { text: "хто твій автор", expect_intent: chatter.who.creator }
+
+# chatter.capabilities
+- { text: "петлюрику, на що ти здатен?", expect_intent: chatter.capabilities }
+- { text: "що вмієш?", expect_intent: chatter.capabilities }
+- { text: "шо вмієш?", expect_intent: chatter.capabilities }
+- { text: "що можеш?", expect_intent: chatter.capabilities }
+- { text: "шо можеш?", expect_intent: chatter.capabilities }
+
+# chatter.source
+- { text: "кинь нюдси", expect_intent: chatter.source }
+- { text: "покажи код", expect_intent: chatter.source }
+- { text: "нюдси", expect_intent: chatter.source }
+
+# chatter.gender
+- { text: "який твій гендер", expect_intent: chatter.gender }
+- { text: "ти лесбі?", expect_intent: chatter.gender }
+- { text: "ти натурал?", expect_intent: chatter.gender }
+- { text: "ти гетеро?", expect_intent: chatter.gender }
+- { text: "ти трап?", expect_intent: chatter.gender }
+- { text: "ти гей?", expect_intent: chatter.gender }
+
+# chatter.annoying
+- { text: "ти заєбав", expect_intent: chatter.annoying }
+- { text: "ти набрид", expect_intent: chatter.annoying }
+- { text: "господи як же ти задовбав", expect_intent: chatter.annoying }
+- { text: "ти сука бісиш", expect_intent: chatter.annoying }
+
+# chatter.crimea
+- { text: "кому належить Крим?", expect_intent: chatter.crimea }
+- { text: "чий Крим?", expect_intent: chatter.crimea }
+
+# chatter.hymn
+- { text: "заспівай гімн", expect_intent: chatter.hymn }
+- { text: "гімн України", expect_intent: chatter.hymn }
+
+# chatter.anecdote
+- { text: "анекдот", expect_intent: chatter.anecdote }
+- { text: "танатос один долар", expect_intent: chatter.anecdote }
+- { text: "танатос сто рублів", expect_intent: chatter.anecdote }
+- { text: "жарт", expect_intent: chatter.anecdote }
+
+# love.marry
+- { text: "вийди за мене заміж", expect_intent: love.marry }
+- { text: "одружися на мені", expect_intent: love.marry }
+
+# love.you
+- { text: "я тебе кохаю", expect_intent: love.you }
+- { text: "я кохаю тебе", expect_intent: love.you }
+- { text: "я тебе люблю", expect_intent: love.you }
+- { text: "я люблю тебе", expect_intent: love.you }
+
+# love.sex
+- { text: "хочу тебе", expect_intent: love.sex }
+- { text: "пішли в ліжко", expect_intent: love.sex }
+- { text: "давай трахатись", expect_intent: love.sex }
+
+# alert.all
+- { text: "де", expect_intent: alert.all }
+- { text: "де тривоги", expect_intent: alert.all }
+- { text: "де вибухи", expect_intent: alert.all }
+- { text: "де сирени", expect_intent: alert.all }
+
+# alert.rate
+- { text: "рівень тривоги", expect_intent: alert.rate }
+- { text: "рівень небезпеки", expect_intent: alert.rate }
+
+# alert.sandwich
+- { text: "готуєм канапки", expect_intent: alert.sandwich }
+- { text: "канапку будеш", expect_intent: alert.sandwich }
+- { text: "хочу канапку", expect_intent: alert.sandwich }
+
+# market.rate.all
+- { text: "курс", expect_intent: market.rate.all }
+- { text: "курс валюти", expect_intent: market.rate.all }
+- { text: "курс валют", expect_intent: market.rate.all }
+- { text: "скажи курс", expect_intent: market.rate.all }
+- { text: "як там риночок", expect_intent: market.rate.all }
+- { text: "що там ринок", expect_intent: market.rate.all }
+
+# market.rate.currency
+- { text: "кіко коштує uah", expect_intent: market.rate.currency }
+- { text: "кіко коштує гривня", expect_intent: market.rate.currency }
+- { text: "кіко коштує usd", expect_intent: market.rate.currency }
+- { text: "кіко коштує долар", expect_intent: market.rate.currency }
+- { text: "кіко коштує доллар", expect_intent: market.rate.currency }
+- { text: "кіко коштує бакс", expect_intent: market.rate.currency }
+- { text: "кіко коштує eur", expect_intent: market.rate.currency }
+- { text: "кіко коштує євро", expect_intent: market.rate.currency }
+- { text: "кіко коштує rub", expect_intent: market.rate.currency }
+- { text: "кіко коштує рубль", expect_intent: market.rate.currency }
+- { text: "кіко коштує рубель", expect_intent: market.rate.currency }
+- { text: "кіко коштує btc", expect_intent: market.rate.currency }
+- { text: "кіко коштує біток", expect_intent: market.rate.currency }
+- { text: "кіко коштує біткоїн", expect_intent: market.rate.currency }
+- { text: "кіко коштує біткоін", expect_intent: market.rate.currency }
+- { text: "кіко коштує eth", expect_intent: market.rate.currency }
+- { text: "кіко коштує етер", expect_intent: market.rate.currency }
+- { text: "кіко коштує ефір", expect_intent: market.rate.currency }
+- { text: "кіко коштує bnb", expect_intent: market.rate.currency }
+- { text: "кіко коштує байнанс", expect_intent: market.rate.currency }
+- { text: "кіко коштує ada", expect_intent: market.rate.currency }
+- { text: "кіко коштує кардано", expect_intent: market.rate.currency }
+- { text: "кіко коштує sol", expect_intent: market.rate.currency }
+- { text: "кіко коштує солана", expect_intent: market.rate.currency }
+- { text: "кіко коштує ltc", expect_intent: market.rate.currency }
+- { text: "кіко коштує лайткоїн", expect_intent: market.rate.currency }
+- { text: "кіко коштує лайткоін", expect_intent: market.rate.currency }
+- { text: "кіко коштує doge", expect_intent: market.rate.currency }
+- { text: "кіко коштує доге", expect_intent: market.rate.currency }
+- { text: "скільки коштує uah", expect_intent: market.rate.currency }
+- { text: "скільки коштує гривня", expect_intent: market.rate.currency }
+- { text: "скільки коштує usd", expect_intent: market.rate.currency }
+- { text: "скільки коштує долар", expect_intent: market.rate.currency }
+- { text: "скільки коштує доллар", expect_intent: market.rate.currency }
+- { text: "скільки коштує бакс", expect_intent: market.rate.currency }
+- { text: "скільки коштує eur", expect_intent: market.rate.currency }
+- { text: "скільки коштує євро", expect_intent: market.rate.currency }
+- { text: "скільки коштує rub", expect_intent: market.rate.currency }
+- { text: "скільки коштує рубль", expect_intent: market.rate.currency }
+- { text: "скільки коштує рубель", expect_intent: market.rate.currency }
+- { text: "скільки коштує btc", expect_intent: market.rate.currency }
+- { text: "скільки коштує біток", expect_intent: market.rate.currency }
+- { text: "скільки коштує біткоїн", expect_intent: market.rate.currency }
+- { text: "скільки коштує біткоін", expect_intent: market.rate.currency }
+- { text: "скільки коштує eth", expect_intent: market.rate.currency }
+- { text: "скільки коштує етер", expect_intent: market.rate.currency }
+- { text: "скільки коштує ефір", expect_intent: market.rate.currency }
+- { text: "скільки коштує bnb", expect_intent: market.rate.currency }
+- { text: "скільки коштує байнанс", expect_intent: market.rate.currency }
+- { text: "скільки коштує ada", expect_intent: market.rate.currency }
+- { text: "скільки коштує кардано", expect_intent: market.rate.currency }
+- { text: "скільки коштує sol", expect_intent: market.rate.currency }
+- { text: "скільки коштує солана", expect_intent: market.rate.currency }
+- { text: "скільки коштує ltc", expect_intent: market.rate.currency }
+- { text: "скільки коштує лайткоїн", expect_intent: market.rate.currency }
+- { text: "скільки коштує лайткоін", expect_intent: market.rate.currency }
+- { text: "скільки коштує doge", expect_intent: market.rate.currency }
+- { text: "скільки коштує доге", expect_intent: market.rate.currency }
+- { text: "що там uah", expect_intent: market.rate.currency }
+- { text: "що там гривня", expect_intent: market.rate.currency }
+- { text: "що там usd", expect_intent: market.rate.currency }
+- { text: "що там долар", expect_intent: market.rate.currency }
+- { text: "що там доллар", expect_intent: market.rate.currency }
+- { text: "що там бакс", expect_intent: market.rate.currency }
+- { text: "що там eur", expect_intent: market.rate.currency }
+- { text: "що там євро", expect_intent: market.rate.currency }
+- { text: "що там rub", expect_intent: market.rate.currency }
+- { text: "що там рубль", expect_intent: market.rate.currency }
+- { text: "що там рубель", expect_intent: market.rate.currency }
+- { text: "що там btc", expect_intent: market.rate.currency }
+- { text: "що там біток", expect_intent: market.rate.currency }
+- { text: "що там біткоїн", expect_intent: market.rate.currency }
+- { text: "що там біткоін", expect_intent: market.rate.currency }
+- { text: "що там eth", expect_intent: market.rate.currency }
+- { text: "що там етер", expect_intent: market.rate.currency }
+- { text: "що там ефір", expect_intent: market.rate.currency }
+- { text: "що там bnb", expect_intent: market.rate.currency }
+- { text: "що там байнанс", expect_intent: market.rate.currency }
+- { text: "що там ada", expect_intent: market.rate.currency }
+- { text: "що там кардано", expect_intent: market.rate.currency }
+- { text: "що там sol", expect_intent: market.rate.currency }
+- { text: "що там солана", expect_intent: market.rate.currency }
+- { text: "що там ltc", expect_intent: market.rate.currency }
+- { text: "що там лайткоїн", expect_intent: market.rate.currency }
+- { text: "що там лайткоін", expect_intent: market.rate.currency }
+- { text: "що там doge", expect_intent: market.rate.currency }
+- { text: "що там доге", expect_intent: market.rate.currency }
+- { text: "як там uah", expect_intent: market.rate.currency }
+- { text: "як там гривня", expect_intent: market.rate.currency }
+- { text: "як там usd", expect_intent: market.rate.currency }
+- { text: "як там долар", expect_intent: market.rate.currency }
+- { text: "як там доллар", expect_intent: market.rate.currency }
+- { text: "як там бакс", expect_intent: market.rate.currency }
+- { text: "як там eur", expect_intent: market.rate.currency }
+- { text: "як там євро", expect_intent: market.rate.currency }
+- { text: "як там rub", expect_intent: market.rate.currency }
+- { text: "як там рубль", expect_intent: market.rate.currency }
+- { text: "як там рубель", expect_intent: market.rate.currency }
+- { text: "як там btc", expect_intent: market.rate.currency }
+- { text: "як там біток", expect_intent: market.rate.currency }
+- { text: "як там біткоїн", expect_intent: market.rate.currency }
+- { text: "як там біткоін", expect_intent: market.rate.currency }
+- { text: "як там eth", expect_intent: market.rate.currency }
+- { text: "як там етер", expect_intent: market.rate.currency }
+- { text: "як там ефір", expect_intent: market.rate.currency }
+- { text: "як там bnb", expect_intent: market.rate.currency }
+- { text: "як там байнанс", expect_intent: market.rate.currency }
+- { text: "як там ada", expect_intent: market.rate.currency }
+- { text: "як там кардано", expect_intent: market.rate.currency }
+- { text: "як там sol", expect_intent: market.rate.currency }
+- { text: "як там солана", expect_intent: market.rate.currency }
+- { text: "як там ltc", expect_intent: market.rate.currency }
+- { text: "як там лайткоїн", expect_intent: market.rate.currency }
+- { text: "як там лайткоін", expect_intent: market.rate.currency }
+- { text: "як там doge", expect_intent: market.rate.currency }
+- { text: "як там доге", expect_intent: market.rate.currency }
+- { text: "що по uah", expect_intent: market.rate.currency }
+- { text: "що по гривня", expect_intent: market.rate.currency }
+- { text: "що по usd", expect_intent: market.rate.currency }
+- { text: "що по долар", expect_intent: market.rate.currency }
+- { text: "що по доллар", expect_intent: market.rate.currency }
+- { text: "що по бакс", expect_intent: market.rate.currency }
+- { text: "що по eur", expect_intent: market.rate.currency }
+- { text: "що по євро", expect_intent: market.rate.currency }
+- { text: "що по rub", expect_intent: market.rate.currency }
+- { text: "що по рубль", expect_intent: market.rate.currency }
+- { text: "що по рубель", expect_intent: market.rate.currency }
+- { text: "що по btc", expect_intent: market.rate.currency }
+- { text: "що по біток", expect_intent: market.rate.currency }
+- { text: "що по біткоїн", expect_intent: market.rate.currency }
+- { text: "що по біткоін", expect_intent: market.rate.currency }
+- { text: "що по eth", expect_intent: market.rate.currency }
+- { text: "що по етер", expect_intent: market.rate.currency }
+- { text: "що по ефір", expect_intent: market.rate.currency }
+- { text: "що по bnb", expect_intent: market.rate.currency }
+- { text: "що по байнанс", expect_intent: market.rate.currency }
+- { text: "що по ada", expect_intent: market.rate.currency }
+- { text: "що по кардано", expect_intent: market.rate.currency }
+- { text: "що по sol", expect_intent: market.rate.currency }
+- { text: "що по солана", expect_intent: market.rate.currency }
+- { text: "що по ltc", expect_intent: market.rate.currency }
+- { text: "що по лайткоїн", expect_intent: market.rate.currency }
+- { text: "що по лайткоін", expect_intent: market.rate.currency }
+- { text: "що по doge", expect_intent: market.rate.currency }
+- { text: "що по доге", expect_intent: market.rate.currency }
+- { text: "шо по uah", expect_intent: market.rate.currency }
+- { text: "шо по гривня", expect_intent: market.rate.currency }
+- { text: "шо по usd", expect_intent: market.rate.currency }
+- { text: "шо по долар", expect_intent: market.rate.currency }
+- { text: "шо по доллар", expect_intent: market.rate.currency }
+- { text: "шо по бакс", expect_intent: market.rate.currency }
+- { text: "шо по eur", expect_intent: market.rate.currency }
+- { text: "шо по євро", expect_intent: market.rate.currency }
+- { text: "шо по rub", expect_intent: market.rate.currency }
+- { text: "шо по рубль", expect_intent: market.rate.currency }
+- { text: "шо по рубель", expect_intent: market.rate.currency }
+- { text: "шо по btc", expect_intent: market.rate.currency }
+- { text: "шо по біток", expect_intent: market.rate.currency }
+- { text: "шо по біткоїн", expect_intent: market.rate.currency }
+- { text: "шо по біткоін", expect_intent: market.rate.currency }
+- { text: "шо по eth", expect_intent: market.rate.currency }
+- { text: "шо по етер", expect_intent: market.rate.currency }
+- { text: "шо по ефір", expect_intent: market.rate.currency }
+- { text: "шо по bnb", expect_intent: market.rate.currency }
+- { text: "шо по байнанс", expect_intent: market.rate.currency }
+- { text: "шо по ada", expect_intent: market.rate.currency }
+- { text: "шо по кардано", expect_intent: market.rate.currency }
+- { text: "шо по sol", expect_intent: market.rate.currency }
+- { text: "шо по солана", expect_intent: market.rate.currency }
+- { text: "шо по ltc", expect_intent: market.rate.currency }
+- { text: "шо по лайткоїн", expect_intent: market.rate.currency }
+- { text: "шо по лайткоін", expect_intent: market.rate.currency }
+- { text: "шо по doge", expect_intent: market.rate.currency }
+- { text: "шо по доге", expect_intent: market.rate.currency }
+
+# warship
+- { text: "русня", expect_intent: warship }
+- { text: "як там дохла русня", expect_intent: warship }
+- { text: "що по русні?", expect_intent: warship }
+- { text: "шо по русні?", expect_intent: warship }

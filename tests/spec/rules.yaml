@@ -1,0 +1,180 @@
+# Специфікація regexp-правил. Перенесено з legacy/src/regexp/index.test.ts (P03).
+# Використовується тестами P12: текст проганяється через ВЕСЬ список правил (перше, що спрацювало, виграє,
+# probability = 1).
+#   expect_intent: X — відповідь має мати intent X;
+#   not_intent: X    — intent відповіді НЕ дорівнює X (інше правило може спрацювати, або жодне).
+
+# glory.capitalize
+- { text: "україна", expect_intent: glory.capitalize }
+- { text: "україна понад усе", expect_intent: glory.capitalize }
+- { text: "ця ваша україна", expect_intent: glory.capitalize }
+- { text: "та оця ваша україна тут", expect_intent: glory.capitalize }
+- { text: "Україна", not_intent: glory.capitalize }
+
+# glory.ukraine
+- { text: "Слава Україні!", expect_intent: glory.ukraine }
+- { text: "Слава Україні !", expect_intent: glory.ukraine }
+- { text: "Слава Україні?", expect_intent: glory.ukraine }
+- { text: "Слава Україні.", expect_intent: glory.ukraine }
+- { text: "Панове, Слава Україні", expect_intent: glory.ukraine }
+- { text: "Сала Україні", not_intent: glory.ukraine }
+
+# glory.nation
+- { text: "Слава нації!", expect_intent: glory.nation }
+- { text: "Слава нації?", expect_intent: glory.nation }
+- { text: "Слава нації.", expect_intent: glory.nation }
+- { text: "Петлюрику, Слава нації", expect_intent: glory.nation }
+- { text: "Панове, Слава нації", expect_intent: glory.nation }
+- { text: "Слава нації, Панове", not_intent: glory.nation }
+
+# glory.over
+- { text: "Україна", expect_intent: glory.over }
+- { text: "Україна, Панове", not_intent: glory.over }
+- { text: "україна", not_intent: glory.over }
+
+# bandera.father
+- { text: "Батько наш - Бандера", expect_intent: bandera.father }
+- { text: "Батько наш Бандера", expect_intent: bandera.father }
+
+# bandera.fight
+- { text: "ми за Україну", expect_intent: bandera.fight }
+
+# vinnytsia
+- { text: "Я їду у Вінницю", expect_intent: vinnytsia }
+- { text: "Я у Вінниці зараз", expect_intent: vinnytsia }
+- { text: "Я знаю що Вінниця краще місто України", expect_intent: vinnytsia }
+- { text: "Що ви там вінничани", expect_intent: vinnytsia }
+- { text: "Вінницькі тут?", expect_intent: vinnytsia }
+
+# kherson
+- { text: "Що там в Херсоні?", expect_intent: kherson }
+- { text: "Херсонські тут?", expect_intent: kherson }
+
+# belarus
+- { text: "Петлюрику, живе білорусь!", expect_intent: belarus }
+- { text: "Жыве беларусь!", expect_intent: belarus }
+- { text: "Лукашенку смерть, жыве беларусь!", expect_intent: belarus }
+- { text: "Живет Белоруссия!", not_intent: belarus }
+
+# warship
+- { text: "русский военный корабль", expect_intent: warship }
+- { text: "руський воєнний корабель", expect_intent: warship }
+- { text: "русский военньій корабль", expect_intent: warship }
+
+# russophobia.long
+- { text: "Опять эта русофобия", expect_intent: russophobia.long }
+- { text: "Що за русофобія", expect_intent: russophobia.long }
+
+# russophobia.short
+- { text: "Наша русофобія", expect_intent: russophobia.short }
+- { text: "Наша русофобія...", expect_intent: russophobia.short }
+- { text: "Русофобія", expect_intent: russophobia.short }
+
+# huyryk
+- { text: "Хуюрик, ти лох", expect_intent: huyryk }
+- { text: "Цей хуюрик", expect_intent: huyryk }
+- { text: "Заєбав хуюрик йобаний", expect_intent: huyryk }
+- { text: "Хуюрик, ти де?", expect_intent: huyryk }
+- { text: "Мда, хуюрик.", expect_intent: huyryk }
+- { text: "Пиздюрик", expect_intent: huyryk }
+
+# putin.short
+- { text: "Путін", expect_intent: putin.short }
+- { text: "Путін!", expect_intent: putin.short }
+- { text: "Путін", expect_intent: putin.short }
+
+# putin.long
+- { text: "Хто Путін?", expect_intent: putin.long }
+- { text: "Путін хто?", expect_intent: putin.long }
+- { text: "Ох уж цей путін", expect_intent: putin.long }
+
+# yushchenko.short
+- { text: "Ющенко?", expect_intent: yushchenko.short }
+- { text: "Ющенко!", expect_intent: yushchenko.short }
+- { text: "Ющенко", expect_intent: yushchenko.short }
+- { text: "Хующенко", not_intent: yushchenko.short }
+
+# yushchenko.long
+- { text: "Що там Ющенко?", expect_intent: yushchenko.long }
+- { text: "Ющенко молодець!", expect_intent: yushchenko.long }
+- { text: "Ох уж цей Ющенко наш...", expect_intent: yushchenko.long }
+
+# arestovych
+- { text: "Арестович", expect_intent: arestovych }
+- { text: "Арестович - лох", expect_intent: arestovych }
+- { text: "Знов Арестович?", expect_intent: arestovych }
+- { text: "Пиздоболич", expect_intent: arestovych }
+
+# yermak
+- { text: "👍👍👍", expect_intent: yermak }
+- { text: "🤬 🙈 😡 😢", expect_intent: yermak }
+- { text: "👍", not_intent: yermak }
+
+# avakov
+- { text: "Аваков", expect_intent: avakov }
+- { text: "Аваков - лох", expect_intent: avakov }
+- { text: "Знов Аваков?", expect_intent: avakov }
+- { text: "Авак", not_intent: avakov }
+- { text: "Ков", not_intent: avakov }
+
+# shrek
+- { text: "Шрек це життя", expect_intent: shrek }
+- { text: "Хто такий Шрек?", expect_intent: shrek }
+- { text: "Панцершрек", not_intent: shrek }
+
+# joke.a
+- { text: "А", expect_intent: joke.a }
+- { text: "А!", expect_intent: joke.a }
+- { text: "А?", expect_intent: joke.a }
+- { text: "а так", not_intent: joke.a }
+- { text: "так а", not_intent: joke.a }
+- { text: "мда", not_intent: joke.a }
+
+# joke.da
+- { text: "Да", expect_intent: joke.da }
+- { text: "Да!", expect_intent: joke.da }
+- { text: "Да?", expect_intent: joke.da }
+- { text: "да такое", not_intent: joke.da }
+- { text: "поїзда", not_intent: joke.da }
+- { text: "мда", not_intent: joke.da }
+
+# joke.ni.greetings
+- { text: "Ні", expect_intent: joke.ni.greetings }
+- { text: "Ні!", expect_intent: joke.ni.greetings }
+- { text: "Ні?", expect_intent: joke.ni.greetings }
+- { text: "А мені?", not_intent: joke.ni.greetings }
+- { text: "гімні", not_intent: joke.ni.greetings }
+- { text: "ні ще", not_intent: joke.ni.greetings }
+
+# joke.ni.other
+- { text: "А мені?", expect_intent: joke.ni.other }
+- { text: "гімні", not_intent: joke.ni.other }
+- { text: "ні ще", not_intent: joke.ni.other }
+
+# joke.ne
+- { text: "Нє", expect_intent: joke.ne }
+- { text: "Нє!", expect_intent: joke.ne }
+- { text: "Нє?", expect_intent: joke.ne }
+- { text: "гавнє", not_intent: joke.ne }
+- { text: "нє ще", not_intent: joke.ne }
+
+# joke.net
+- { text: "Нет", expect_intent: joke.net }
+- { text: "Нет!", expect_intent: joke.net }
+- { text: "Нет?", expect_intent: joke.net }
+- { text: "говнет", not_intent: joke.net }
+- { text: "нет еще", not_intent: joke.net }
+
+# joke.ya
+- { text: "Я", expect_intent: joke.ya }
+- { text: "я", expect_intent: joke.ya }
+- { text: "Я!", expect_intent: joke.ya }
+- { text: "Ну я", not_intent: joke.ya }
+- { text: "Ня", not_intent: joke.ya }
+
+# joke.privet
+- { text: "Привет", expect_intent: joke.privet }
+- { text: "Прівет", expect_intent: joke.privet }
+- { text: "Прівєт", expect_intent: joke.privet }
+- { text: "Привєт", expect_intent: joke.privet }
+- { text: "Привіт", not_intent: joke.privet }
