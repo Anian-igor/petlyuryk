@@ -1,1 +1,42 @@
-"""Конфігурація (pydantic-settings). Реалізується в P10."""
+"""Конфігурація бота: змінні оточення з префіксом ``PETLYURYK_`` (і файл ``.env`` для локального запуску)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from petlyuryk.lang import DetectorConfig
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="PETLYURYK_",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    telegram_token: SecretStr = Field(description="Токен бота від @BotFather (обов'язковий).")
+    db_path: Path = Path("/data/petlyuryk.db")
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+    alerts_url: str = "https://vadimklimenko.com/map/statuses.json"
+
+    # Детектор російської мови (див. docs/lang-detector.md):
+    ru_min_confidence: float = Field(default=0.85, ge=0.0, le=1.0)
+    ru_single_word_min_confidence: float = Field(default=0.9, ge=0.0, le=1.0)
+    uk_min_share: float = Field(default=0.85, ge=0.0, le=1.0)
+
+    # Реакція на російську:
+    ru_reply_probability: float = Field(default=1.0, ge=0.0, le=1.0)
+    ru_cooldown_seconds: int = Field(default=120, ge=0)
+
+    def detector_config(self) -> DetectorConfig:
+        """Пороги детектора з налаштувань (решта параметрів — за замовчуванням)."""
+        return DetectorConfig(
+            uk_min_share=self.uk_min_share,
+            ru_min_confidence=self.ru_min_confidence,
+            ru_single_word_min_confidence=self.ru_single_word_min_confidence,
+        )

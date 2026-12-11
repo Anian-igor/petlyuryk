@@ -167,7 +167,7 @@ P50+ — лише після P41 і окремого рішення власни
 
 ### Фаза 1 — Ядро
 
-#### P10 · Конфіг і логування (S) — *P01*
+#### P10 · Конфіг і логування (S) — *P01* — ✅ зроблено
 - `config.py` (pydantic-settings, префікс `PETLYURYK_`): `TELEGRAM_TOKEN` (обов'язковий), `DB_PATH` (`/data/petlyuryk.db`, у контейнері), `LOG_LEVEL` (`INFO`), `ALERTS_URL` (`https://vadimklimenko.com/map/statuses.json`), `RU_MIN_CONFIDENCE` (`0.85`, для фраз без явних маркерів), `RU_SINGLE_WORD_MIN_CONFIDENCE` (`0.9`), `UK_MIN_SHARE` (`0.85`), `RU_REPLY_PROBABILITY` (`1.0`), `RU_COOLDOWN_SECONDS` (`120`). `.env.example`. Три пороги детектора передаються в `DetectorConfig` (P13).
 - Логування: stdlib `logging`, формат `ts level event key=value`. Текст повідомлень — лише на `DEBUG`.
 - **Приймання:** без токена — зрозуміла помилка й вихід з кодом 1.
