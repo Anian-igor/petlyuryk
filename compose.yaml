@@ -1,0 +1,18 @@
+# Петлюрик v4: один сервіс, без опублікованих портів.
+# Підготовка: cp .env.example .env && вписати PETLYURYK_TELEGRAM_TOKEN.
+# Запуск: docker compose pull && docker compose up -d
+# Тег образу: TAG=sha-abc1234 docker compose up -d (за замовчуванням latest).
+services:
+  bot:
+    image: ghcr.io/anian-igor/petlyuryk:${TAG:-latest}
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      # не ./data — там лежать дані старого Redis
+      - ./state:/data
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

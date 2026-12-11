@@ -256,12 +256,13 @@ P50+ — лише після P41 і окремого рішення власни
 - **Приймання:** юніт-тести перетворення `Message → Request` на 6+ фікстурах (приват, група з тригером, група без, reply боту, reply іншому, переслане); ручна перевірка на **тестовому** боті (P40).
 - **Результат P20:** `bot.py`: чисті `message_to_request`, `is_bot_added`, `BotLogic` (повертає `Outgoing`, нічого не надсилає сам), `send_with_retry` (один повтор на 429; інші помилки Telegram — WARNING), `build_pipeline` (rules → russian → intents → dunno), `run_bot`. Додатково до плану: ігноруються `is_automatic_forward` (пости каналу в групі обговорення); у форумах «відповідь» на корінь гілки не вважається reply, а відповідь іде в ту саму гілку (`message_thread_id`); `/start@bot` теж працює; невалідний токен → `invalid_token` і код виходу 1. Старт перевірено до `getMe` (lingua, SQLite підіймаються); з робочої машини api.telegram.org недоступний.
 
-#### P21 · Healthcheck (S) — *P20*
+#### P21 · Healthcheck (S) — *P20* — ✅ зроблено
 - Фонова задача раз на 30 с пише час у `/tmp/heartbeat`; `petlyuryk.healthcheck` завершується з кодом 1, якщо файлу немає або він старший за 90 с.
+- **Результат P21:** `petlyuryk/healthcheck.py`; серцебиття пишеться лише коли `storage.ping()` успішний; шлях — `PETLYURYK_HEARTBEAT_PATH` (за замовчуванням `/tmp/heartbeat`); задача стартує після `getMe` і скасовується при зупинці.
 
 ### Фаза 3 — Docker і CI/CD
 
-#### P30 · Dockerfile і compose (S) — *P21*
+#### P30 · Dockerfile і compose (S) — *P21* — ✅ файли готові, збірку перевірить CI (P31)
 ```dockerfile
 FROM ghcr.io/astral-sh/uv:python3.14-bookworm-slim AS build
 WORKDIR /app
@@ -282,7 +283,8 @@ HEALTHCHECK --interval=30s --timeout=5s CMD python -m petlyuryk.healthcheck
 CMD ["python", "-m", "petlyuryk"]
 ```
 `compose.yaml`: один сервіс `bot`, `image: ghcr.io/anian-igor/petlyuryk:${TAG:-latest}`, `env_file: .env`, том `./state:/data` (не `./data` — там лежать дані старого Redis), `restart: unless-stopped`, `stop_grace_period: 30s`, логи `json-file` (`max-size: 10m`, `max-file: 3`). **Жодних опублікованих портів.**
-- **Приймання:** `docker compose up` на тестовому токені працює; образ < 200 МБ.
+- **Приймання:** `docker compose up` на тестовому токені працює; ~~образ < 200 МБ~~ — **недосяжно**: бінарник `lingua-language-detector` 2.2 містить моделі всіх мов і важить ~290 МБ сам по собі; очікуваний розмір образу ~450 МБ. Для домашнього сервера прийнятно.
+- **Результат P30:** `Dockerfile` (як вище + `--no-editable`, кеш uv, `start-period=60s` для healthcheck, змінні `PETLYURYK_DB_PATH`/`PETLYURYK_HEARTBEAT_PATH`), `.dockerignore` (білий список: `pyproject.toml`, `uv.lock`, `src/`), `compose.yaml`. На робочій машині Docker немає — образ зібрано не було.
 
 #### P31 · GitHub Actions (S) — *P30*
 - `ci.yml` (push/PR): `astral-sh/setup-uv`, `uv sync`, ruff, mypy, pytest (включно з порогом детектора).

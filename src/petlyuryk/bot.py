@@ -26,6 +26,7 @@ from petlyuryk.handlers.dunno import DunnoHandler
 from petlyuryk.handlers.intents import IntentsHandler
 from petlyuryk.handlers.rules import RulesHandler
 from petlyuryk.handlers.russian import LanguageDetector, RussianHandler
+from petlyuryk.healthcheck import heartbeat_loop, heartbeat_path
 from petlyuryk.http import HttpClient
 from petlyuryk.lang import Detector, default_scorer
 from petlyuryk.logging import log_event
@@ -274,6 +275,7 @@ async def run_bot(settings: Settings) -> None:
     )
     http = HttpClient()
     storage = Storage(settings.db_path)
+    heartbeat: asyncio.Task[None] | None = None
     try:
         await storage.open()
         detector = Detector(config=settings.detector_config(), scorer=await asyncio.to_thread(default_scorer))
@@ -296,10 +298,13 @@ async def run_bot(settings: Settings) -> None:
         dispatcher = Dispatcher()
         dispatcher.include_router(build_router(logic, telegram_sender(bot)))
         await bot.delete_webhook(drop_pending_updates=True)
+        heartbeat = asyncio.create_task(heartbeat_loop(heartbeat_path(), storage.ping), name="heartbeat")
         log_event(logger, logging.INFO, "ready", bot=me.username, handlers=",".join(pipeline.names))
         await dispatcher.start_polling(bot, allowed_updates=ALLOWED_UPDATES, close_bot_session=False)
     finally:
         log_event(logger, logging.INFO, "shutdown")
+        if heartbeat is not None:
+            heartbeat.cancel()
         await http.aclose()
         await storage.close()
         await bot.session.close()
