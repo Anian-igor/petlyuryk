@@ -292,7 +292,7 @@ CMD ["python", "-m", "petlyuryk"]
 - `release.yml` (push у `v4`, згодом у основну гілку): збірка і пуш у GHCR з тегами `sha-<short>` і `latest` (`docker/build-push-action`, `permissions: packages: write`).
 - `dependabot.yml`: `uv`, `github-actions`, `docker` — щотижня.
 - Видалити старий `.github/workflows/neural.yaml`.
-- **Результат P31:** `ci.yaml` (усі гілки, крім `v4`, і PR: ruff, format, mypy, pytest, `eval_lang.py` з lingua), `release.yaml` (push у `v4`: тести → збірка amd64 і димова перевірка в контейнері (lingua, детектор, вихід без токена) → публікація `linux/amd64,linux/arm64` з тегами `sha-<short>` і `latest`), `dependabot.yml` (uv, github-actions, docker; щотижня, у `v4`). Версії дій — актуальні на 2026-12-11 (checkout v7, setup-uv v10, docker/* v4–v7). Перший CI-прогін із lingua закриває пункт P14 «перевірити в CI».
+- **Результат P31:** `ci.yaml` (усі гілки, крім `v4`, і PR: ruff, format, mypy, pytest, `eval_lang.py` з lingua), `release.yaml` (push у `v4`: тести → збірка amd64 і димова перевірка в контейнері (lingua, детектор, вихід без токена) → публікація `linux/amd64,linux/arm64` з тегами `sha-<short>` і `latest`), `dependabot.yml` (uv, github-actions, docker; щотижня, у `v4`). Версії дій — актуальні на 2026-12-11 (checkout v7, setup-uv v10.4.2 (тегу `v10` у setup-uv немає, лише повні версії), docker/* v4–v7). Перший CI-прогін із lingua закриває пункт P14 «перевірити в CI».
 
 #### P32 · Автооновлення на локальному сервері (S) — *P31* — ✅ зроблено (на сервері не перевірено)
 Сервер локальний, тож GitHub до нього не достукається. Оновлення **тягне сам сервер**:
