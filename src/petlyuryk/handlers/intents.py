@@ -12,6 +12,7 @@
    мали закінчення: «тривоги»/«тривога») → 0.95; для слів від 5 літер — ``rapidfuzz.fuzz.ratio`` ≥ 85
    (одруківки). Перемагає найбільший score, за рівності — довший приклад (конкретніший).
 5. Приклади з ``@currency`` розглядаються лише тоді, коли в тексті знайдено валюту.
+6. Текст, що точно дорівнює фразі з ``dunno.utterances`` (і не є прикладом інтенту), — не команда.
 
 Поріг ``DEFAULT_THRESHOLD`` = 0.5 підібрано на ``tests/spec/intents.yaml`` (100 % кейсів). Команди
 обробляються лише для повідомлень, адресованих боту (див. ``is_addressed``).
@@ -19,13 +20,25 @@
 
 from __future__ import annotations
 
+import logging
+import random
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import regex
 from rapidfuzz import fuzz
 
-from petlyuryk.pipeline import Request
-from petlyuryk.resources import Resources, load_resources
+from petlyuryk.features.age import age_answer
+from petlyuryk.features.alert import alert_all, alert_rate
+from petlyuryk.features.market import market_all, market_currency
+from petlyuryk.features.stats import stats_answer
+from petlyuryk.features.warship import warship
+from petlyuryk.http import HttpClient
+from petlyuryk.pipeline import Request, Response
+from petlyuryk.resources import Intent, Resources, load_resources
+from petlyuryk.storage import Storage
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_THRESHOLD = 0.5
 
@@ -102,6 +115,9 @@ class IntentMatcher:
                 tokens = tokenize(utterance)
                 if tokens:
                     self._utterances.append((intent.id, " ".join(tokens), tokens))
+        # Звичайні фрази зі старого None-інтенту («все», «ясно», «гімно»…): якщо текст точно
+        # дорівнює такій фразі й не є прикладом жодного інтенту — це не команда.
+        self._dunno = frozenset(" ".join(tokenize(u)) for u in res.dunno.utterances)
 
     def _currency_code(self, token: str) -> str | None:
         for synonym, code in self._currency:
@@ -133,6 +149,8 @@ class IntentMatcher:
         for intent, utterance, _ in self._utterances:
             if utterance == normalized:
                 return IntentMatch(intent, 1.0, entities, exact=True)
+        if normalized in self._dunno:
+            return None
         content = [t for t in tokens if t not in _FILLER]
         best: tuple[float, int, str] = (0.0, 0, "")
         for intent, _, utterance_tokens in self._utterances:
@@ -156,3 +174,114 @@ def is_addressed(request: Request) -> bool:
     if not request.is_group or request.is_bot_trigger:
         return True
     return request.reply_to is not None and request.reply_to.is_addressed_to_bot
+
+
+# --- виконання інтентів (P17c) ----------------------------------------------------------------
+
+LOW_SCORE_ANSWER = "Мені здалось, чи ти биканув?"
+
+
+class IntentsHandler:
+    """Хендлер конвеєра: розпізнає інтент і формує відповідь (статичну або через функцію ``handler``).
+
+    Працює лише для адресованих боту повідомлень (``is_addressed``). Логіка реакцій, «nice try» і
+    низького score — дослівно з legacy/src/neural/modules/module-ua-core.ts.
+    """
+
+    def __init__(
+        self,
+        *,
+        storage: Storage,
+        http: HttpClient,
+        alerts_url: str,
+        resources: Resources | None = None,
+        matcher: IntentMatcher | None = None,
+        random_fn: Callable[[], float] = random.random,
+        choice_fn: Callable[[list[str]], str] = random.choice,
+    ) -> None:
+        self._res = resources or load_resources()
+        self._matcher = matcher or IntentMatcher(self._res)
+        self._intents = {intent.id: intent for intent in self._res.intents}
+        self._storage = storage
+        self._http = http
+        self._alerts_url = alerts_url
+        self._random = random_fn
+        self._choice = choice_fn
+
+    async def __call__(self, request: Request) -> Response | None:
+        if not is_addressed(request):
+            return None
+        found = self._matcher.match(request.text)
+        if found is None:
+            return None
+        intent = self._intents[found.intent]
+        text, reply_to = await self._answer(intent, found, request)
+        text = text.strip()
+        if not text:
+            return None
+        return Response(intent=f"intent.{intent.id}", text=text, reply_to_message_id=reply_to)
+
+    def _pick(self, intent: Intent) -> str:
+        answers = self._res.intent_answers(intent)
+        return self._choice(answers) if answers else ""
+
+    def _low_score(self, intent: Intent, found: IntentMatch) -> bool:
+        return intent.min_score is not None and found.score < intent.min_score
+
+    async def _answer(self, intent: Intent, found: IntentMatch, request: Request) -> tuple[str, int | None]:
+        own = request.id
+        match intent.handler:
+            case None:
+                if self._low_score(intent, found):
+                    return intent.low_score_answer or "", own
+                return self._pick(intent), own
+            case "reaction_upvote":
+                return self._upvote(intent, found, request)
+            case "reaction_downvote":
+                return await self._downvote(intent, found, request)
+            case "stats":
+                return (await stats_answer(request, self._storage) or ""), own
+            case "who_me":
+                if self._random() > 0.2:
+                    return f"Ти - {request.first_name or request.username or 'хуй знає хто'}.", own
+                return "Ти - лох.", own
+            case "age":
+                return age_answer(request), own
+            case "alert_all":
+                return await alert_all(self._http, self._alerts_url), own
+            case "alert_rate":
+                return await alert_rate(self._http, self._alerts_url), own
+            case "market_all":
+                return await market_all(self._http), own
+            case "market_currency":
+                return await market_currency(self._http, found.entities.get("currency")), own
+            case "warship":
+                return await warship(self._http), own
+            case unknown:
+                raise ValueError(f"невідомий handler {unknown!r} в інтенті {intent.id}")
+
+    def _upvote(self, intent: Intent, found: IntentMatch, request: Request) -> tuple[str, int | None]:
+        """«тут база» у відповідь на чуже повідомлення → похвала автору; без reply — «nice try» собі."""
+        text = "" if self._low_score(intent, found) else self._pick(intent)
+        if request.reply_to is not None:
+            return text, request.reply_to.message_id
+        nice_try = self._choice(self._res.pools["nice_try_upvote"])
+        return f"{nice_try} {self._choice(self._res.pools['hostile_piss'])}", request.id
+
+    async def _downvote(self, intent: Intent, found: IntentMatch, request: Request) -> tuple[str, int | None]:
+        """«струмінь» у відповідь на повідомлення → струмінь автору; на повідомлення бота — «nice try».
+
+        Лічильник струменів чату збільшується завжди (як у legacy).
+        """
+        text = "" if self._low_score(intent, found) else self._pick(intent)
+        reply_to: int | None = request.id
+        if request.reply_to is not None:
+            reply_to = request.reply_to.message_id
+            if request.reply_to.is_addressed_to_bot:
+                reply_to = request.id
+                text = f"{self._choice(self._res.pools['nice_try_downvote'])} {text}"
+        try:
+            await self._storage.bump_piss(request.chat_id, request.chat_title)
+        except Exception:
+            logger.exception("bump_piss failed")
+        return text, reply_to

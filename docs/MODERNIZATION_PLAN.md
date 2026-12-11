@@ -232,12 +232,13 @@ P50+ — лише після P41 і окремого рішення власни
 - Відповідь на reply боту — «22.05.1879», як у legacy.
 - **Результат P17b:** `features/age.py: age_answer(request)`, `estimate_created(user_id)`. 48 опорних точок з GetIDsBot (MIT, коміт `0bb2e75` від 2026-03-07; 43 старі + 5 нових до 2025-09), лінійна інтерполяція; після останньої точки — екстраполяція за двома останніми, не пізніше поточної дати.
 
-#### P17c · Реакції, похвала/образи, балачки, «не знаю» (M) — *P16, P18*
+#### P17c · Реакції, похвала/образи, балачки, «не знаю» (M) — *P16, P18* — ✅ зроблено
 - Статичні відповіді з `answers` (chatter, love, alert.sandwich).
 - `insult` / `praise`: точний збіг → відповідь з пулу; лише нечіткий → «Мені здалось, чи ти биканув?» (аналог `score < 0.95` у legacy).
 - `reaction.upvote` / `reaction.downvote`: логіка reply-адресата і «nice try» — дослівно з `module-ua-core.ts`; `downvote` збільшує лічильник струменів чату (P18).
 - `handlers/dunno.py` — правило 5.1 п. 8.
 - **Приймання:** тест на кожну гілку upvote/downvote/dunno.
+- **Результат P17c:** `handlers/intents.py: IntentsHandler(storage=, http=, alerts_url=)` — хендлер конвеєра: `is_addressed` → `IntentMatcher` → відповідь (`intent.<id>`), диспетчер `handler:` з `intents.yaml` на функції `features/*`. Низький score: `score < min_score` → `low_score_answer` (exact-збіг завжди 1.0). Реакції upvote/downvote, «nice try» і `bump_piss` — як у legacy (струмінь рахується завжди). `handlers/dunno.py: DunnoHandler` — останній у конвеєрі. Матчер тепер не вважає командою текст, що точно дорівнює фразі з `dunno.utterances` («все», «гімно»), якщо це не приклад інтенту; spec P16 лишився 100 %.
 
 #### P18 · SQLite: лічильники і «стата» (S) — *P11* — ✅ зроблено
 - `storage.py`: таблиця `chats(chat_id TEXT PRIMARY KEY, title TEXT, processed INT, responded INT, piss INT, updated_at TEXT)`. Атомарні `INSERT … ON CONFLICT DO UPDATE SET x = x + 1`. Схема створюється на старті (`PRAGMA user_version` для майбутніх міграцій), `journal_mode=WAL`.
